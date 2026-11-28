@@ -10,9 +10,9 @@ O título visível da tela é **Comprinhas**. A tela lista compras e despesas. E
 ### Detalhe, edição e exclusão
 
 - Tocar em uma comprinha na lista ou em **Últimas comprinhas** abre o detalhe com descrição, total, categoria, data, responsável e forma de pagamento. Para crédito parcelado, mostrar o cartão, cada parcela com seu mês de vencimento, destaque para a parcela do mês exibido e o total em aberto.
-- **Editar comprinha** abre o formulário preenchido. **Salvar alterações** volta à lista com a compra atualizada. **Cancelar** retorna ao detalhe.
+- **Editar comprinha** abre o formulário preenchido. **Forma de pagamento** é editável e oferece Pix, débito e cartão de crédito. No crédito, é possível alterar o cartão e a quantidade de parcelas. Ao mudar para Pix ou débito, ocultar os campos de cartão e parcelas. **Salvar alterações** atualiza a forma de pagamento e recalcula as parcelas e os valores das faturas afetadas, quando aplicável. A lista volta com a compra atualizada. **Cancelar** descarta as mudanças e retorna ao detalhe.
 - **Excluir comprinha** abre uma confirmação. Se houver parcelas, informar que a exclusão abrange a compra inteira e suas parcelas. **Cancelar** fecha a confirmação e mantém o detalhe aberto. Ao confirmar, voltar à lista sem a compra.
-- No Penpot, o exemplo **Mercado** demonstra o detalhe parcelado, uma alteração de descrição e a exclusão. Os dados do protótipo são preenchidos para demonstrar os caminhos.
+- No Penpot, o exemplo **Mercado** demonstra o detalhe parcelado, uma alteração de descrição, a troca de crédito para Pix ou débito e a exclusão. Os dados do protótipo são preenchidos para demonstrar os caminhos.
 
 ## Description
 Display chronological list of all recorded transactions with filtering and search capabilities.
