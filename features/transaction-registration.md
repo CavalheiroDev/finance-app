@@ -21,6 +21,8 @@ Process and save transactions to the database after parsing user messages or man
 
 ### Telas do lançamento manual
 
+No protótipo, o fluxo **Entrada e cadastro** começa em Entrar e dá acesso aos caminhos de criação da Família ou entrada por convite. O fluxo **Primeiro lançamento** começa em Transações vazias. A ação **+ Novo lançamento** está disponível com ou sem lançamentos. **Cancelar** volta ao estado de Transações de origem e **Ver transações**, após salvar, abre a lista preenchida. O protótipo demonstra o caminho de uma despesa no crédito com dados de exemplo.
+
 O fluxo começa pelo botão **+** em **Transações**. A referência usa 412 × 915 dp, com conteúdo rolável e ações no rodapé, acima da área segura. Quando o teclado abre, o campo em edição e a ação principal devem continuar acessíveis.
 
 | Tela | Conteúdo e comportamento |
