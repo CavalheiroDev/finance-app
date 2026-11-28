@@ -42,6 +42,8 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 
 ### 2. Contas e Família
 
+- **Design da Família.** O convite aparece acima da lista. O protótipo demonstra a remoção de outro membro com confirmação e retorno à lista atualizada.
+
 - [ ] Implementar cadastro, login, criação de Família, convite de uso único, restauração da sessão e desbloqueio local.
 - [ ] Exibir os membros da Família e aplicar a verificação de acesso no backend.
 - **Validar.** Duas contas distintas entram na mesma Família e um convite usado não pode ser reutilizado. Uma conta fora da Família não consegue ler seus dados.
