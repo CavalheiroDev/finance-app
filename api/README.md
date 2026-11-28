@@ -49,3 +49,9 @@ go test ./...
 ```
 
 Inclua o SQL e a saída gerada em `infra/<modulo>/db/` na mesma mudança. O build da API usa esses arquivos Go e pode rodar sem o gerador instalado.
+
+## CI e distribuição do build
+
+O [workflow da API](../.github/workflows/api.yml) roda nos PRs para a `main` e a cada push na `main`. Ele verifica o YAML, a formatação Go, a análise estática, as dependências e a saída do sqlc. Também roda os testes com detector de corrida, publica um relatório de cobertura e verifica vulnerabilidades Go e segredos no histórico.
+
+Depois que todas as etapas passam em um push na `main`, a execução publica um `.tar.gz` com o binário Linux amd64 como artefato do GitHub Actions, identificado pelo commit. A instalação em um servidor fica na entrega de infraestrutura do MVP.
