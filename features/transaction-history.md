@@ -1,11 +1,11 @@
 # Feature: Transaction History
 
-## Tela Transações
+## Tela Comprinhas
 
-O título visível da tela é **Transações**.
+O título visível da tela é **Comprinhas**. A tela lista compras e despesas. Entradas, incluindo salário, e transferências ficam fora desta lista.
 
-- **Estado vazio.** Mostrar o título e a mensagem “Nenhuma transação por aqui.” no topo. Posicionar o botão **Ver família** mais abaixo, com um espaço maior após a mensagem.
-- **Com lançamentos.** Mostrar a lista abaixo do título, com os itens mais recentes primeiro. Posicionar **Ver família** depois da última transação, dentro da mesma área rolável. Conforme entram lançamentos, o botão desce com a lista e pode exigir rolagem para aparecer.
+- **Estado vazio.** Mostrar o título e a mensagem “Nenhuma comprinha por aqui.” no topo. Posicionar o botão **Ver família** mais abaixo, com um espaço maior após a mensagem.
+- **Com lançamentos.** Mostrar a lista abaixo do título, agrupada por data, com as compras mais recentes primeiro. Cada linha mostra descrição e categoria à esquerda, e valor com sinal à direita. Separar as linhas com divisores discretos. Posicionar **Ver família** depois da última transação, dentro da mesma área rolável. Conforme entram lançamentos, o botão desce com a lista e pode exigir rolagem para aparecer.
 
 ## Description
 Display chronological list of all recorded transactions with filtering and search capabilities.
@@ -30,7 +30,7 @@ Display chronological list of all recorded transactions with filtering and searc
 - **Period**: Today, This week, This month, Custom range, All time
 - **Member**: Family total or one responsible member
 - **Category**: All + predefined categories
-- **Type**: Expenses, Income, Transfers
+- **Type**: Expenses (Comprinhas)
 - **Search**: Free text in description
 
 ## Stats Summary (Top of Screen)
