@@ -1,0 +1,55 @@
+# Feature: Transaction History
+
+## Description
+Display chronological list of all recorded transactions with filtering and search capabilities.
+
+## Screen Components
+- **FilterToolbar**: Period (today/this week/this month/all time) + category filter
+- **TransactionList**: Scrollable list of transactions
+- **TransactionItem**: Swipe actions + tap to detail
+- **SearchBar**: Search by description/amount
+- **Empty State**: When no transactions exist
+
+## Transaction Item Layout
+```
+[Date] [Category Icon] [Description] [Amount R$ -X,XX]
+```
+- Date: Relative ( "há 2 dias" ) or exact
+- Category: Colored icon (mercado = 🛒, restaurante = 🍽️, etc.)
+- Amount: Red for expenses, green for income
+- Swipe left: Delete / Edit options
+
+## Filtering Options
+- **Period**: Today, This week, This month, Custom range, All time
+- **Member**: Family total or one responsible member
+- **Category**: All + predefined categories
+- **Type**: Expenses, Income, Transfers
+- **Search**: Free text in description
+
+## Stats Summary (Top of Screen)
+- Total gasto este mês: R$ X,XX
+- Total economizado: R$ X,XX
+- Quantidade de transações: X
+- Principal categoria: Mercado (R$ X,XX)
+
+## Daily/Monthly Views
+- **Day view**: Transactions of specific day + daily total
+- **Month view**: Calendar grid + weekly breakdown
+- **Category view**: Bar chart of spending per category
+
+## Backend Integration
+Go endpoint to fetch transactions:
+```go
+GET /transacoes?periodo=mes&categoria=mercado
+```
+Response: Paginated list of transactions with pagination cursor.
+
+## Offline First
+- Local Room database stores last synced transactions
+- Pull-to-refresh triggers sync with backend
+- Show "X mais sincronizados" indicator
+
+## Design Notes
+- Consistent swipe gestures (standard Android patterns)
+- Accessible contrast ratios
+- Quick actions: "Today", "This month" buttons prominent

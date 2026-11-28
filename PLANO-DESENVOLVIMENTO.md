@@ -1,0 +1,76 @@
+# Plano de desenvolvimento do app de finanças
+
+O objetivo é instalar e usar a primeira versão do app nos dois celulares. As iterações abaixo organizam o trabalho dentro de um único MVP. A mesma iteração pode ocupar mais de uma sessão, conforme o tamanho das tarefas e o que for possível verificar.
+
+O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e nas specs de [transações e renda](specs/stage-1-mvp-spec.md), [sincronização e notificações](specs/stage-2-sync-notifications-spec.md) e [relatórios e cartões](specs/stage-3-reports-cards-spec.md).
+
+## Ponto de retomada
+
+- **Já definido.** App Android em Kotlin com Compose e Room, API Go com Gin e SQLite, contas individuais na mesma Família, valores em centavos e sincronização com fila persistente, cursor e revisão de conflitos.
+- **Estado atual.** O repositório contém as specs e as descrições das funcionalidades. A implementação começa na iteração 1.
+- **Próxima sessão.** Conferir o ambiente local e criar a base da API Go. Subir `GET /health`, executar uma migração em um arquivo SQLite temporário e verificar que a API e os testes rodam do zero. Se houver tempo, criar o projeto Android mínimo e verificar o build.
+
+## Iterações até a primeira versão
+
+### 1. Base executável
+
+- [ ] Criar a API Go/Gin, configuração local, migrações SQLite versionadas e endpoint de saúde.
+- [ ] Criar o app Kotlin/Compose, configurar o Room e documentar como compilar e executar os dois projetos.
+- **Validar.** A API inicia com um SQLite vazio e o app abre em um emulador ou celular. A migração pode ser executada novamente sobre o mesmo banco sem reaplicar alterações.
+
+### 2. Contas e Família
+
+- [ ] Implementar cadastro, login, criação de Família, convite de uso único, restauração da sessão e desbloqueio local.
+- [ ] Exibir os membros da Família e aplicar a verificação de acesso no backend.
+- **Validar.** Duas contas distintas entram na mesma Família e um convite usado não pode ser reutilizado. Uma conta fora da Família não consegue ler seus dados.
+
+### 3. Primeiro lançamento offline
+
+- [ ] Implementar a gravação local da transação e da operação pendente na mesma transação do Room. Usar UUIDs, centavos e campos distintos para autor e responsável.
+- [ ] Entregar cadastro manual, categorias padrão, histórico, edição e exclusão, com filtros por pessoa e período.
+- **Validar.** Em modo avião, registrar uma despesa atribuída ao outro membro, fechar e reabrir o app e conferir os dados no histórico.
+
+### 4. Sincronização entre os dois aparelhos
+
+- [ ] Entregar envio da fila e leitura paginada por cursor, reenvio idempotente, exclusões, revisão de conflitos e indicação de status. Integrar WorkManager, sincronização manual e preferência de Wi-Fi.
+- [ ] Sincronizar primeiro transações e ampliar o mesmo fluxo para categorias, rendas e cartões à medida que forem implementados.
+- **Validar.** Um lançamento viaja de um aparelho ao outro. Reenviar a operação não duplica o gasto. Uma exclusão se propaga e duas edições offline concorrentes podem ser revisadas.
+
+### 5. Chat e categorias
+
+- [ ] Converter frases em rascunhos com valor, data, categoria e forma de pagamento quando reconhecidos. Oferecer confirmação, edição, sugestões e alternativa manual.
+- [ ] Integrar entrada por voz ao mesmo fluxo. Completar criação, edição, exclusão e mesclagem de categorias personalizadas.
+- **Validar.** Texto e voz chegam à mesma confirmação. Uma frase incompleta pode ser corrigida e a confirmação gera um único lançamento. Validar a entrada por voz no Android e documentar quando a opção estiver indisponível.
+
+### 6. Renda, cartões e parcelas
+
+- [ ] Implementar renda por membro com periodicidade, visão consolidada, edição e importação local de holerite em PDF com confirmação.
+- [ ] Entregar cadastro e arquivamento de cartões, titular, limite, fechamento e vencimento. Integrar escolha do cartão e juros ao lançamento manual e ao chat.
+- [ ] Calcular o cronograma de parcelas, fatura do mês, saldo em aberto e baixa da fatura sem duplicar a despesa.
+- **Validar.** Cada membro pode editar a própria renda e consultar o total. Um PDF suportado sugere um valor antes de salvar. Testar compras à vista e parceladas, com e sem juros, incluindo virada da fatura, mês curto e rateio de centavos.
+
+### 7. Notificações financeiras
+
+- [ ] Implementar pedido de permissão, seleção de apps e leitura local. Transformar a notificação detectada em rascunho para confirmar, editar ou ignorar.
+- [ ] Testar os formatos de notificação dos bancos e cartões que o casal usa.
+- **Validar.** Uma compra reconhecida só vira lançamento após confirmação. Desativar o recurso interrompe as sugestões. O texto original não entra na fila de sincronização.
+
+### 8. Painel, relatórios e gestão de dados
+
+- [ ] Exibir entradas, saídas, saldo, tendências, gastos por categoria, projeções e visão por cartão. Integrar filtros por pessoa e período, detalhamento de transações e tema escuro.
+- [ ] Entregar exportação CSV e JSON, modo com dados fictícios e fluxos de limpeza de dados e exclusão de conta conforme as specs.
+- **Validar.** Os cartões de resumo, gráficos e exportações batem com uma amostra conhecida de transações e parcelas. O painel continua consultável offline e os totais coincidem nos dois celulares após sincronizar.
+
+### 9. Instalação e validação do MVP
+
+- [ ] Configurar API com HTTPS, volume persistente do SQLite, backup e restauração. Gerar o APK para instalação privada.
+- [ ] Fazer o teste de ponta a ponta nos dois celulares. Cobrir convite, registro offline, notificações, conflitos, renda, parcelas, relatórios e exportação.
+- **Validar.** Os dois conseguem usar o app no dia a dia. Restaurar um backup em ambiente separado e conferir os registros. Revisar os critérios das três specs antes de considerar o MVP entregue.
+
+## Registro entre sessões
+
+No início de cada sessão, ler o ponto de retomada e escolher uma tarefa pendente com um resultado verificável. Ao terminar, marcar apenas os itens concluídos, registrar o teste feito e atualizar a próxima ação. Se uma decisão mudar o comportamento do app, atualizar também a spec correspondente.
+
+| Sessão | Entrega ou decisão | Verificação | Próxima ação |
+| --- | --- | --- | --- |
+| Planejamento | Escopo do MVP, arquitetura e ordem de implementação definidos | Plano conferido com as três specs | Criar e validar a base da API Go com SQLite |
