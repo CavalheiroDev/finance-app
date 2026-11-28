@@ -130,8 +130,8 @@
 ## Início e navegação
 
 - Após entrar ou aceitar um convite, abrir **Início**. Mostrar o nome da pessoa autenticada e o ícone de perfil no canto superior direito. O botão **Menu** fica à esquerda.
-- Na seção **Famílias**, mostrar o nome da Família ativa e a ação **Ver família** para abrir seus detalhes.
-- Mostrar até três **Últimas transações**, da mais recente para a mais antiga, com descrição, tipo, sinal e valor. Quando estiver vazia, mostrar o estado vazio. **Ver todas as transações** abre a lista completa.
+- Na seção **Famílias**, mostrar o nome cadastrado da família atual, como **Casa**, e a ação **Ver família** para abrir seus detalhes. O título da seção dá o contexto para o nome.
+- Mostrar até três **Últimas transações** sobre uma superfície com fundo próprio, da mais recente para a mais antiga, com descrição, tipo, sinal e valor. Quando estiver vazia, mostrar o estado vazio. **Ver todas as transações** abre a lista completa.
 - O menu lateral está disponível em **Início**, **Família** e **Transações**. Oferece acesso a essas telas e a **+ Novo lançamento**. **Fechar menu** retorna à tela de origem.
 
 ## Escopo da primeira versão (MVP)
