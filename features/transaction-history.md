@@ -7,6 +7,13 @@ O título visível da tela é **Comprinhas**. A tela lista compras e despesas. E
 - **Estado vazio.** Mostrar o título e a mensagem “Nenhuma comprinha por aqui.” no topo. Posicionar o botão **Ver família** mais abaixo, com um espaço maior após a mensagem.
 - **Com lançamentos.** Mostrar a lista abaixo do título, agrupada por data, com as compras mais recentes primeiro. Cada linha mostra descrição e categoria à esquerda, e valor com sinal à direita. Separar as linhas com divisores discretos. Posicionar **Ver família** depois da última transação, dentro da mesma área rolável. Conforme entram lançamentos, o botão desce com a lista e pode exigir rolagem para aparecer.
 
+### Filtros da lista
+
+- O botão **Filtros** abre as opções de **Pessoa** e **Mês**. O padrão é **Toda a família** e **Este mês**. É possível selecionar um membro da família e um mês e aplicar as duas escolhas juntas.
+- **Aplicar filtros** volta à lista com o resultado, o resumo da seleção e a contagem de filtros ativos. Para compras parceladas, o mês considera o vencimento de cada parcela. O filtro de pessoa usa a pessoa responsável pela compra.
+- Quando a combinação estiver sem resultados, mostrar uma mensagem com o recorte e oferecer **Limpar filtros**. Limpar restaura a família inteira e o mês atual.
+- O protótipo usa Raquel como membro de exemplo e permite alternar entre o mês atual e o anterior. A seleção de membros e meses no app deve usar os dados disponíveis.
+
 ### Detalhe, edição e exclusão
 
 - Tocar em uma comprinha na lista ou em **Últimas comprinhas** abre o detalhe com descrição, total, categoria, data, responsável e forma de pagamento. Para crédito parcelado, mostrar o cartão, cada parcela com seu mês de vencimento, destaque para a parcela do mês exibido e o total em aberto.
