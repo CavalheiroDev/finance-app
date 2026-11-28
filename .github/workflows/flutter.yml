@@ -123,6 +123,16 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Cache do Gradle
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('mobile/android/**/*.kts', 'mobile/android/gradle.properties', 'mobile/android/gradle/wrapper/gradle-wrapper.properties', 'mobile/pubspec.lock') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
       - name: Configurar JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -144,6 +154,41 @@ jobs:
 
       - name: Obter dependências
         run: flutter pub get
+
+      - name: Espelho do Maven Central no Gradle
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/central-mirror.gradle <<'EOF'
+          // Injetado no CI pelo workflow do Flutter (não é usado localmente).
+          //
+          // O included build do flutter_tools/gradle resolve seus plugins pelo
+          // Gradle Plugin Portal, que redireciona os artefatos ao Maven Central; o
+          // Central limita requisições por IP (HTTP 429) e já derrubou o job de
+          // build. Este script coloca o espelho do Central hospedado pelo Google
+          // antes dos repositórios de cada settings.avaliado, inclusive o do
+          // included build, que não versionamos.
+          def centralMirror = 'https://maven-central.storage-download.googleapis.com/maven2'
+
+          def prependMirror = { repos ->
+              if (repos == null || repos.isEmpty()) {
+                  return
+              }
+              def mirror = repos.maven { url centralMirror }
+              repos.remove(mirror)
+              repos.add(0, mirror)
+          }
+
+          gradle.settingsEvaluated { settings ->
+              def pluginRepos = settings.pluginManagement?.repositories
+              if (pluginRepos != null && pluginRepos.isEmpty()) {
+                  // Sem pluginManagement declarado o Gradle usa o Plugin Portal como
+                  // padrão; mantemos o portal como alternativa atrás do espelho.
+                  pluginRepos.gradlePluginPortal()
+              }
+              prependMirror(pluginRepos)
+              prependMirror(settings.dependencyResolutionManagement?.repositories)
+          }
+          EOF
 
       - name: Compilar APK de debug
         run: flutter build apk --debug
