@@ -34,7 +34,7 @@ Deliver the first private Android release for the couple. The MVP includes all t
 - [x] **NEW: Se Crédito, perguntar quantas parcelas** - "Quantas parcelas? [1x] [2x] [3x] [6x] [12x]"
 - [x] **NEW: Se Crédito com juros** - "Há juros? [Sim] [Não]" + valor dos juros
 - [x] Manual "+" button for full form entry
-- [x] Save to local Room DB
+- [x] Save to local Drift DB
 - [x] Sync with the Go backend when online
 
 ### 4. Salary Management
@@ -55,7 +55,7 @@ Deliver the first private Android release for the couple. The MVP includes all t
 
 - Single Go/Gin API with SQLite and versioned SQL migrations. See [backend API](../features/api-backend.md).
 
-### 7. Local Database (Android Room)
+### 7. Local Database (Drift)
 - [x] Tabela: transactions (IDs, attribution, amount_cents, category, description, date, payment_method, parcelas, interest_cents)
 - [x] Tabela: salary (member, amount_cents, period)
 - [x] Tabela: categories (id, name, color, icon)
@@ -67,7 +67,7 @@ Deliver the first private Android release for the couple. The MVP includes all t
 - Transactions use a UUID generated on the device and include `organization_id`, `responsible_user_id`, `created_by_user_id`, `amount_cents`, `category_id`, description, purchase date, type, payment method, optional `card_id`, installment count and `interest_cents`.
 - Each salary belongs to one member within the Family and includes `amount_cents` and a pay period. Each member can change their own salary. The Family view combines both salaries and shows each contribution.
 - Categories and cards belong to the Family. A card may identify a member as its holder.
-- The server tracks record versions, processed operations and a change log per Family. The Room database additionally stores the pending operations and the last applied cursor. See [sync protocol](../features/device-sync.md).
+- The server tracks record versions, processed operations and a change log per Family. The Drift database additionally stores the pending operations and the last applied cursor. See [sync protocol](../features/device-sync.md).
 
 ## Money and installment rules
 
@@ -141,8 +141,8 @@ Deliver the first private Android release for the couple. The MVP includes all t
 
 ## Technical Requirements
 - **Backend**: Go 1.27+, Gin, SQLite
-- **Frontend**: Kotlin 1.9+, Jetpack Compose 1.6+
-- **Local DB**: Room (SQLite)
+- **Frontend**: Flutter 3.50+ (Dart 3.14) com Riverpod e Material 3
+- **Local DB**: Drift (SQLite) com drift_flutter
 - **Auth**: Individual accounts with a Family invitation
 - **Deploy**: Docker recommended, ou VPS simples
 - **Testing**: Unit tests > 80% coverage, manual testing by couple
@@ -154,9 +154,9 @@ Deliver the first private Android release for the couple. The MVP includes all t
 4. Implement transaction CRUD endpoints (com novos fields parcelas/juros)
 5. **NOVO**: Implement endpoint `/transacoes/parcelas/ativas`
 6. Implement salary endpoints
-7. Create the Compose chat UI with text and voice input and the installment prompts
-8. Implement message parser (regex + detecção de crédito/parcelas)
-9. Implement local Room DB (com novos campos)
+7. Create the Flutter chat UI with text and voice input and the installment prompts
+8. Implement message parser in Dart (regex + detecção de crédito/parcelas)
+9. Implement local Drift DB (com novos campos)
 10. Implement on-device payslip PDF import and salary confirmation
 11. Wire everything together (flow de perguntas no chat)
 12. Test end-to-end flow (com cenários: 1x sem juros, 3x sem juros, 6x com juros)

@@ -62,7 +62,7 @@ GET /salario
 ```
 **Response:** `{"amount_cents": 500000, "period": "monthly"}`
 
-## Local Storage (Android Room)
+## Local Storage (Drift)
 - Single salary record per user
 - Persists across app restarts
 - Syncs with backend when online

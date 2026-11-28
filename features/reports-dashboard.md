@@ -78,7 +78,7 @@ GET /relatorios/tendencia?periodo=3meses
 - "Próximas faturas estimadas baseadas em padrões"
 
 ## Design Notes
-- Use established chart library (MPAndroidChart for Android)
+- Use established chart library (fl_chart for Flutter)
 - Dark mode compatible colors
 - Accessible: screen reader labels for charts
 - Animations on data refresh

@@ -45,11 +45,11 @@ GET /transacoes?periodo=mes&categoria=mercado
 Response: Paginated list of transactions with pagination cursor.
 
 ## Offline First
-- Local Room database stores last synced transactions
+- Local Drift database stores last synced transactions
 - Pull-to-refresh triggers sync with backend
 - Show "X mais sincronizados" indicator
 
 ## Design Notes
-- Consistent swipe gestures (standard Android patterns)
+- Consistent swipe gestures (Flutter Dismissible, Material Design patterns)
 - Accessible contrast ratios
 - Quick actions: "Today", "This month" buttons prominent

@@ -44,6 +44,6 @@ If parsing fails:
 - Allow manual editing before saving
 
 ## Tech Stack
-- Kotlin regex or Python if using model
+- Dart regex or Python if using model
 - Simple pattern matching, with optional ML
 - Case insensitive matching

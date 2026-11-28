@@ -13,7 +13,7 @@ Define reporting, visual dashboards and credit card management for the [first re
 - [x] Time period selector: hoje, este mês, 30 dias, 90 dias, este ano, personalizado
 - [x] Auto-generated insights: "Você gastou 30% mais com transporte"
 
-### 2. Chart Components (MPAndroidChart library)
+### 2. Chart Components (fl_chart library)
 - [x] **Line Chart**: Spending per day over last 30/90 days
   - X-axis: Days
   - Y-axis: Amount (R$)
@@ -36,7 +36,7 @@ Define reporting, visual dashboards and credit card management for the [first re
 
 ### 3. API Endpoints for Reports
 
-Use the [backend reporting endpoints](../features/api-backend.md#endpoints). The dashboard shows Family totals by default and allows filtering by member. The Android dashboard computes summaries from Room when offline, applying the same [financial rules](stage-1-mvp-spec.md#money-and-installment-rules).
+Use the [backend reporting endpoints](../features/api-backend.md#endpoints). The dashboard shows Family totals by default and allows filtering by member. The app computes summaries from Drift when offline, applying the same [financial rules](stage-1-mvp-spec.md#money-and-installment-rules).
 
 ### 3. Insights Auto-Generated
 - "Você gastou R$ X a mais com [categoria] este mês vs mês passado"
@@ -119,10 +119,10 @@ The Family owns each card and can identify one member as the holder. Store the c
 See the [API contract](../features/api-backend.md#endpoints) for card and report endpoints. SQLite stores cards, purchase schedules and settlement status. Monetary response fields use integer cents, for example `total_gasto_cents`, `saldo_liquido_cents` and `limite_cents`.
 
 ## Technical Requirements
-- **Charts**: MPAndroidChart library (Android)
+- **Charts**: fl_chart library (Flutter)
 - **Backend**: Shared Go API
-- **Frontend**: Compose + chart integration
-- **Database**: SQLite on the server and Room on Android
+- **Frontend**: Flutter + fl_chart integration
+- **Database**: SQLite on the server and Drift on the app
 - **Performance**: Index queries for reports, pagination
 
 ## Acceptance Criteria
@@ -145,8 +145,8 @@ See the [API contract](../features/api-backend.md#endpoints) for card and report
 
 ## Implementation Tasks
 1. Add report endpoints to Go backend
-2. Integrate MPAndroidChart library in Android
-3. Create dashboard Compose component
+2. Integrate fl_chart in the Flutter app
+3. Create dashboard Flutter widgets
 4. Implement category/chart data mapping
 5. Add card CRUD UI screens
 6. Include installments in card reports and the monthly bill view

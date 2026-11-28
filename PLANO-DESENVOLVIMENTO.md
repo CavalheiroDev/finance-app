@@ -6,17 +6,17 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 
 ## Ponto de retomada
 
-- **Já definido.** App Android em Kotlin com Compose e Room, API Go com Gin e SQLite, contas individuais na mesma Família, valores em centavos e sincronização com fila persistente, cursor e revisão de conflitos.
-- **Estado atual.** A [base da API Go](api/README.md) foi validada com Go 1.27.4. As dependências foram resolvidas, os testes e o build passaram, e `GET /health` respondeu com HTTP 200 em duas inicializações sobre o mesmo banco SQLite.
-- **Próxima sessão.** Criar o projeto Android mínimo com Kotlin, Compose e Room. Validar o build e abrir o app em um emulador ou celular para concluir a iteração 1.
+- **Já definido.** App Android em Flutter (Dart) com Riverpod e Drift, API Go com Gin e SQLite, contas individuais na mesma Família, valores em centavos e sincronização com fila persistente, cursor e revisão de conflitos. A leitura de notificações usa um plugin próprio em Kotlin via platform channel sobre o `NotificationListenerService`.
+- **Estado atual.** A [base da API Go](api/README.md) foi validada com Go 1.27.4. O ambiente local está configurado com Flutter 3.50.1 stable, JDK Temurin 21 e Android SDK Platform 36. O app em Flutter ainda não foi criado; a base Android nativa (Kotlin/Compose/Room) do PR #4 foi descartada com a migração.
+- **Próxima sessão.** Criar a base do app Flutter na pasta `mobile/` com Riverpod e Drift, incluindo o workflow de CI do Flutter.
 
 ## Iterações até a primeira versão
 
 ### 1. Base executável
 
 - [x] Criar a API Go/Gin, configuração local, migrações SQLite versionadas e endpoint de saúde.
-- [ ] Criar o app Kotlin/Compose, configurar o Room e documentar como compilar e executar os dois projetos.
-- **Validar.** A API inicia com um SQLite vazio e o app abre em um emulador ou celular. A migração pode ser executada novamente sobre o mesmo banco sem reaplicar alterações.
+- [ ] Criar o app Flutter com Riverpod, configurar o Drift e documentar como compilar e executar os dois projetos.
+- **Validar.** A API inicia com um SQLite vazio e o app abre em um emulador ou celular. A migração pode ser executada novamente sobre o mesmo banco sem reaplicar alterações. No app, um lançamento gravado é recuperado após fechar e reabrir o banco local.
 
 ### 2. Contas e Família
 
@@ -26,13 +26,13 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 
 ### 3. Primeiro lançamento offline
 
-- [ ] Implementar a gravação local da transação e da operação pendente na mesma transação do Room. Usar UUIDs, centavos e campos distintos para autor e responsável.
+- [ ] Implementar a gravação local da transação e da operação pendente na mesma transação do Drift. Usar UUIDs, centavos e campos distintos para autor e responsável.
 - [ ] Entregar cadastro manual, categorias padrão, histórico, edição e exclusão, com filtros por pessoa e período.
 - **Validar.** Em modo avião, registrar uma despesa atribuída ao outro membro, fechar e reabrir o app e conferir os dados no histórico.
 
 ### 4. Sincronização entre os dois aparelhos
 
-- [ ] Entregar envio da fila e leitura paginada por cursor, reenvio idempotente, exclusões, revisão de conflitos e indicação de status. Integrar WorkManager, sincronização manual e preferência de Wi-Fi.
+- [ ] Entregar envio da fila e leitura paginada por cursor, reenvio idempotente, exclusões, revisão de conflitos e indicação de status. Integrar o pacote workmanager, sincronização manual e preferência de Wi-Fi.
 - [ ] Sincronizar primeiro transações e ampliar o mesmo fluxo para categorias, rendas e cartões à medida que forem implementados.
 - **Validar.** Um lançamento viaja de um aparelho ao outro. Reenviar a operação não duplica o gasto. Uma exclusão se propaga e duas edições offline concorrentes podem ser revisadas.
 
@@ -77,3 +77,5 @@ No início de cada sessão, ler o ponto de retomada e escolher uma tarefa penden
 | Base da API | Rota de saúde, configuração e primeira migração SQLite implementadas | Build e testes passaram. Duas inicializações retornaram HTTP 200 e deixaram uma única migração registrada | Criar e validar o projeto Android mínimo |
 | Fluxo de desenvolvimento | [Regras gerais](AGENTS.md) para branches, PRs para a main e documentação por entrega | Referências ao plano e às regras da API conferidas | Criar e validar o projeto Android mínimo |
 | GitHub Actions | [Workflow da API](.github/workflows/api.yml) com lint, testes, cobertura, segurança e artefato para a main | Verificações executadas localmente. Dependências com alertas foram atualizadas e o pacote Linux foi validado | Criar o projeto Android mínimo e adicionar seus checks ao CI quando houver build |
+| Migração para Flutter | PR #4 (base Android nativa) fechado. Stack definido: Riverpod, Drift com drift_flutter, dio, go_router, workmanager, flutter_secure_storage, fl_chart e speech_to_text. Leitura de notificações mantida com plugin via platform channel | Versões estáveis mais recentes conferidas no pub.dev (Flutter 3.50.1, Dart 3.14, Riverpod 3.5, Drift 2.35). Ambiente local com JDK Temurin 21 e Android SDK 36 validado pelo flutter doctor | Abrir o PR com o CI da API separado em jobs e atualizar as documentações |
+| Separação do CI da API | Workflow da API dividido em jobs por verificação: actionlint, analysis, generated, tests, vulnerabilities, secrets e build | Mesma configuração que passou verde no PR #4, sem nenhum arquivo do app Android nativo | Criar a base do app Flutter com Riverpod e Drift e adicionar seu CI |

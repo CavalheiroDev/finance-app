@@ -9,7 +9,7 @@ Process and save transactions to the database after parsing user messages or man
    - [ ] Sim
    - [ ] Não, editar
    - [ ] Categoria diferente
-3. **User confirms** → Choose who is responsible and save the transaction and pending operation to Room
+3. **User confirms** → Choose who is responsible and save the transaction and pending operation to the local Drift database
 4. **App acknowledges locally** → Show "✓ Lançado" and the sync status
 5. **Backend validates when online** → Saves to SQLite via the [sync protocol](device-sync.md)
 
@@ -46,7 +46,7 @@ Predefined categories (editable):
 - Transferência
 
 ## Offline Support
-- Transaction always saved locally (Room/SQLite) first
+- Transaction always saved locally (Drift/SQLite) first
 - Queue for sync when connection restored
 - "Pending" sync status indicator
 

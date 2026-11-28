@@ -21,6 +21,6 @@ Cada pessoa tem uma conta individual com nome, identificador de login e senha. A
 
 - `POST /auth/register` cadastra uma conta com uma nova Família ou com um convite.
 - `POST /auth/login` recebe identificador e senha via HTTPS e retorna um token de sessão individual.
-- O servidor persiste somente o hash da senha. O app guarda o token usando armazenamento protegido pelo Android Keystore.
+- O servidor persiste somente o hash da senha. O app guarda o token com o pacote flutter_secure_storage, que usa o Android Keystore por baixo.
 - O bloqueio local pode usar biometria ou credencial do aparelho. Uma sessão existente permite registrar offline após desbloquear. Se o token expirar, o app preserva os dados e operações pendentes até a pessoa autenticar novamente.
 - Encerrar a sessão desvincula o aparelho. O app pede confirmação antes de descartar alterações que ainda não chegaram ao servidor.
