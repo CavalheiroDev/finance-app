@@ -50,6 +50,8 @@ POST   /cartoes              # Create new card
 DELETE /cartoes/:id          # Archive card
 ```
 
+O seletor de cartões em [Nova comprinha](transaction-registration.md#telas-de-comprinhas) reutiliza o cadastro. Após salvar, o cartão novo fica selecionado e a pessoa volta à compra com os dados preservados.
+
 ## Transaction Registration with Card Support
 
 ### Updated Transaction Flow

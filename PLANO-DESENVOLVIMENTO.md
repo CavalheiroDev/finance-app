@@ -29,7 +29,7 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 
 - **Design da navegação.** [Início e menu lateral](features/visao-geral.md#início-e-navegação) conectados ao fluxo de Comprinhas no Penpot.
 
-- **Design.** [Comprinhas](features/transaction-registration.md#telas-de-comprinhas) atualizado no Penpot. Os links do protótipo foram conferidos da lista até a confirmação e o retorno. O próximo passo é implementar o formulário com pagamento na própria tela, atribuição à conta autenticada e confirmação local no Flutter.
+- **Design.** [Comprinhas](features/transaction-registration.md#telas-de-comprinhas) atualizado no Penpot. Os links do protótipo foram conferidos da lista até a confirmação e o retorno. O próximo passo é implementar o formulário com pagamento na própria tela, atribuição à conta autenticada e confirmação local no Flutter. O protótipo mostra cartão e parcelas apenas no crédito, com atalho para cadastrar um cartão.
 
 - [ ] Implementar a gravação local da transação e da operação pendente na mesma transação do Drift. Usar UUIDs, centavos e campos distintos para autor e responsável.
 - [ ] Entregar cadastro manual, categorias padrão, histórico, edição e exclusão, com filtros por pessoa e período.
@@ -50,7 +50,7 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 ### 6. Renda, cartões e parcelas
 
 - [ ] Implementar renda por membro com periodicidade, visão consolidada, edição e importação local de holerite em PDF com confirmação.
-- [ ] Entregar cadastro e arquivamento de cartões, titular, limite, fechamento e vencimento. Integrar escolha do cartão e juros ao lançamento manual e ao chat.
+- [ ] Entregar cadastro e arquivamento de cartões, titular, limite, fechamento e vencimento. Integrar a escolha e o cadastro de cartão ao lançamento manual e manter o tratamento de juros conforme as regras do chat e do parcelamento.
 - [ ] Calcular o cronograma de parcelas, fatura do mês, saldo em aberto e baixa da fatura sem duplicar a despesa.
 - **Validar.** Cada membro pode editar a própria renda e consultar o total. Um PDF suportado sugere um valor antes de salvar. Testar compras à vista e parceladas, com e sem juros, incluindo virada da fatura, mês curto e rateio de centavos.
 

@@ -26,10 +26,10 @@ Process and save transactions to the database after parsing user messages or man
 | Tela | Conteúdo e comportamento |
 | --- | --- |
 | Nova comprinha | Solicitar valor, categoria, descrição e data. Sugerir a data atual. Toda comprinha é uma despesa. A conta autenticada é registrada como autora e responsável automaticamente. |
-| Pagamento na mesma tela | Mostrar Pix, débito e crédito em uma seção com fundo próprio (`#E8F2EA` no tema claro e `#252859` no escuro). No crédito, mostrar cartão, parcelas, juros totais e resumo do parcelamento. Ao escolher Pix ou débito, ocultar os campos exclusivos do crédito. |
+| Pagamento na mesma tela | Mostrar Pix, débito e crédito em uma seção com fundo próprio (`#E8F2EA` no tema claro e `#252859` no escuro). Exibir **Cartão**, **Parcelas** e o resumo do parcelamento somente ao escolher **Cartão de crédito**. O seletor lista os cartões cadastrados na família e oferece **+ Adicionar cartão**, inclusive quando a lista estiver vazia. Ao salvar o novo cartão, selecioná-lo e voltar ao formulário com os dados da compra preservados. O bloco usa apenas o rótulo **Forma de pagamento** e o cadastro manual de Comprinhas registra juros totais de zero centavos. |
 | Comprinha salva | Mostrar o valor, a descrição, a confirmação de gravação local e o estado real da sincronização. **Ver comprinhas** abre a lista preenchida. |
 
-**Salvar comprinha** valida os dados e grava a despesa e a operação pendente no Drift na mesma transação local. **Cancelar** volta à tela de origem. O protótipo demonstra o caminho do crédito e usa quadros de 412 × 915 dp. No app, o conteúdo deve rolar e o campo em edição e a ação principal devem continuar acessíveis com o teclado aberto.
+**Salvar comprinha** valida os dados e grava a despesa e a operação pendente no Drift na mesma transação local. **Cancelar** volta à tela de origem. O protótipo mostra os estados de Pix, débito e crédito e demonstra a escolha e o cadastro de cartão com dados de exemplo. A referência usa quadros de 412 × 915 dp. No app, o conteúdo deve rolar e o campo em edição e a ação principal devem continuar acessíveis com o teclado aberto.
 
 O exemplo de crédito do desenho usa uma despesa de R$ 125,00 em 2 parcelas de R$ 62,50 sem juros. O cálculo segue as [regras de parcelamento do MVP](../specs/stage-1-mvp-spec.md#money-and-installment-rules).
 
