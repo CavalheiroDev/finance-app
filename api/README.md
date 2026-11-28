@@ -37,7 +37,7 @@ Na inicialização, a API aplica os arquivos SQL em ordem pelo prefixo numérico
 
 ## Consultas SQL
 
-Os endpoints seguem **router → service → repository**, conectados pelos construtores em `internal/di`. Escreva as consultas em [arquivos SQL](internal/infra/sqlite/queries/) e passe os parâmetros pelos métodos tipados gerados pelo sqlc. As [regras da API](../features/api-backend.md#camadas-da-api) descrevem as responsabilidades de cada camada.
+Os endpoints seguem **router → controller → service → repository**. O [router central](internal/httpapi/router.go) registra as rotas de cada domínio, e o [Fx](internal/di/app.go) instancia as dependências e gerencia a inicialização e o encerramento. Escreva as consultas em [arquivos SQL](internal/infra/sqlite/queries/) e passe os parâmetros pelos métodos tipados gerados pelo sqlc. As [regras da API](../features/api-backend.md#camadas-da-api) descrevem as responsabilidades de cada camada.
 
 Para regenerar o código após editar o SQL ou o schema, execute na pasta `api`:
 

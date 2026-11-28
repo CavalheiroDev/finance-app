@@ -20,7 +20,7 @@ var bootstrap string
 //go:embed migrations/*.sql
 var migrations embed.FS
 
-func Open(ctx context.Context, path string) (*sql.DB, error) {
+func Open(path string) (*sql.DB, error) {
 	absolutePath, err := filepath.Abs(path)
 	if err != nil {
 		return nil, fmt.Errorf("resolve SQLite path: %w", err)
@@ -39,15 +39,10 @@ func Open(ctx context.Context, path string) (*sql.DB, error) {
 		return nil, fmt.Errorf("open SQLite: %w", err)
 	}
 	db.SetMaxOpenConns(1)
-
-	if err := migrate(ctx, db); err != nil {
-		db.Close()
-		return nil, fmt.Errorf("migrate SQLite: %w", err)
-	}
 	return db, nil
 }
 
-func migrate(ctx context.Context, db *sql.DB) error {
+func Migrate(ctx context.Context, db *sql.DB) error {
 	entries, err := migrations.ReadDir("migrations")
 	if err != nil {
 		return err
