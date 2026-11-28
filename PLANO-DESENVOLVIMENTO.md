@@ -75,3 +75,4 @@ No início de cada sessão, ler o ponto de retomada e escolher uma tarefa penden
 | --- | --- | --- | --- |
 | Planejamento | Escopo do MVP, arquitetura e ordem de implementação definidos | Plano conferido com as três specs | Criar e validar a base da API Go com SQLite |
 | Base da API | Rota de saúde, configuração e primeira migração SQLite implementadas | Build e testes passaram. Duas inicializações retornaram HTTP 200 e deixaram uma única migração registrada | Criar e validar o projeto Android mínimo |
+| Fluxo de desenvolvimento | [Regras gerais](AGENTS.md) para branches, PRs para a main e documentação por entrega | Referências ao plano e às regras da API conferidas | Criar e validar o projeto Android mínimo |
