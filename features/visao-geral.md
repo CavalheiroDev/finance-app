@@ -139,6 +139,19 @@ O MVP reúne todas as funcionalidades definidas para o app. Cada pessoa entra co
 
 ---
 
+## Temas do app
+
+O modo claro usa **verde pinho** e o modo escuro usa **índigo**.
+
+| Papel | Claro | Escuro |
+| --- | --- | --- |
+| Fundo | `#F7FAF7` | `#171828` |
+| Texto principal | `#19251E` | `#EAEBFA` |
+| Ação principal | `#245B43` | `#BFC3FF` |
+| Texto sobre a ação principal | `#FFFFFF` | `#252859` |
+
+Use a cor de ação em botões e navegação. No histórico, identifique entradas e saídas com rótulo e sinal (`+` ou `−`). Mantenha tipografia, componentes e espaçamentos consistentes entre os temas.
+
 ## Tecnologias Definidas
 - **Frontend**: Flutter (Dart) com Riverpod — Android only, sem publicação em lojas
 - **Backend**: Go (Gin + SQLite)
