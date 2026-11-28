@@ -19,18 +19,17 @@ Process and save transactions to the database after parsing user messages or man
 - Category selection from predefined list
 - Calendar picker for date
 
-### Telas do lançamento manual
+### Telas de Comprinhas
 
-No protótipo, o fluxo **Entrada e cadastro** começa em Entrar e dá acesso aos caminhos de criação da Família ou entrada por convite. O fluxo **Primeiro lançamento** começa em Comprinhas vazias. A ação **+ Novo lançamento** está disponível com ou sem lançamentos. **Cancelar** volta ao estado de Comprinhas de origem e **Ver comprinhas**, após salvar, abre a lista preenchida. O protótipo demonstra o caminho de uma despesa no crédito com dados de exemplo.
-
-O fluxo começa pelo botão **+** em **Comprinhas**. A referência usa 412 × 915 dp, com conteúdo rolável e ações no rodapé, acima da área segura. Quando o teclado abre, o campo em edição e a ação principal devem continuar acessíveis.
+**Comprinhas** reúne as despesas da família. A lista agrupa as compras por dia, com descrição, categoria e valor. **+ Nova comprinha** aparece abaixo do conteúdo e acompanha o crescimento da lista. O mesmo atalho está no menu lateral. A referência de design está no arquivo **Finanças — Contas e Família**, no Penpot.
 
 | Tela | Conteúdo e comportamento |
 | --- | --- |
-| Novo lançamento | Tipo, valor, categoria, descrição, data e responsável. Sugerir a data atual e a própria pessoa como responsável. **Continuar** valida os campos. **Cancelar** retorna a Comprinhas. |
-| Pagamento | Para despesas, escolher Pix, débito ou crédito. No crédito, exibir cartão, número de parcelas, juros totais e resumo das parcelas. Pix e débito seguem para revisão sem esses campos. |
-| Revisar lançamento | Mostrar valor com sinal e tipo, descrição, categoria, data, responsável e forma de pagamento. No crédito, mostrar cartão, parcelas e juros. **Voltar** preserva os dados. **Salvar lançamento** grava a transação e a operação pendente no Drift na mesma transação local. |
-| Lançamento salvo | Confirmar que o lançamento foi salvo no aparelho e mostrar o estado real da sincronização. **Ver comprinhas** retorna à lista. As despesas aparecem em Comprinhas e as entradas ficam fora dessa lista. |
+| Nova comprinha | Solicitar valor, categoria, descrição e data. Sugerir a data atual. Toda comprinha é uma despesa. A conta autenticada é registrada como autora e responsável automaticamente. |
+| Pagamento na mesma tela | Mostrar Pix, débito e crédito em uma seção com fundo próprio (`#E8F2EA` no tema claro e `#252859` no escuro). No crédito, mostrar cartão, parcelas, juros totais e resumo do parcelamento. Ao escolher Pix ou débito, ocultar os campos exclusivos do crédito. |
+| Comprinha salva | Mostrar o valor, a descrição, a confirmação de gravação local e o estado real da sincronização. **Ver comprinhas** abre a lista preenchida. |
+
+**Salvar comprinha** valida os dados e grava a despesa e a operação pendente no Drift na mesma transação local. **Cancelar** volta à tela de origem. O protótipo demonstra o caminho do crédito e usa quadros de 412 × 915 dp. No app, o conteúdo deve rolar e o campo em edição e a ação principal devem continuar acessíveis com o teclado aberto.
 
 O exemplo de crédito do desenho usa uma despesa de R$ 125,00 em 2 parcelas de R$ 62,50 sem juros. O cálculo segue as [regras de parcelamento do MVP](../specs/stage-1-mvp-spec.md#money-and-installment-rules).
 

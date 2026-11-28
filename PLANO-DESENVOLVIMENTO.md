@@ -27,9 +27,9 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 
 ### 3. Primeiro lançamento offline
 
-- **Design da navegação.** [Início e menu lateral](features/visao-geral.md#início-e-navegação) desenhados e conectados ao protótipo do Figma.
+- **Design da navegação.** [Início e menu lateral](features/visao-geral.md#início-e-navegação) conectados ao fluxo de Comprinhas no Penpot.
 
-- **Design.** [Fluxo de lançamento manual](features/transaction-registration.md#telas-do-lançamento-manual) desenhado e conferido no Figma. Usar a especificação ao implementar o formulário, a revisão e a confirmação local.
+- **Design.** [Comprinhas](features/transaction-registration.md#telas-de-comprinhas) atualizado no Penpot. Os links do protótipo foram conferidos da lista até a confirmação e o retorno. O próximo passo é implementar o formulário com pagamento na própria tela, atribuição à conta autenticada e confirmação local no Flutter.
 
 - [ ] Implementar a gravação local da transação e da operação pendente na mesma transação do Drift. Usar UUIDs, centavos e campos distintos para autor e responsável.
 - [ ] Entregar cadastro manual, categorias padrão, histórico, edição e exclusão, com filtros por pessoa e período.
