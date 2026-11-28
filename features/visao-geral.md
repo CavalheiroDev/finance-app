@@ -148,7 +148,7 @@ O MVP reúne todas as funcionalidades definidas para o app. Cada pessoa entra co
 
 ## Temas do app
 
-O modo claro usa **verde pinho** e o modo escuro usa **índigo**.
+O modo claro usa **verde pinho** e o modo escuro usa **índigo**. No menu lateral, **Aparência** oferece **Sistema**, **Claro** e **Escuro**. A escolha se aplica imediatamente e é preservada ao reabrir o app. **Sistema** acompanha o tema do Android. As telas e estados pendentes estão no [plano de design do MVP](../PLANO-DESENVOLVIMENTO.md#telas-do-mvp-no-penpot).
 
 | Papel | Claro | Escuro |
 | --- | --- | --- |

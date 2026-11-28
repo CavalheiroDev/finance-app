@@ -10,6 +10,25 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 - **Estado atual.** A [base da API Go](api/README.md) foi validada com Go 1.27.4. A [base do app Flutter](mobile/README.md) foi criada na pasta `mobile/` com Riverpod, Drift e tela de histórico com estado vazio, validada por testes de persistência e de tela. O ambiente local usa Flutter 3.50.1 stable, JDK Temurin 21 e Android SDK Platform 36.
 - **Próxima sessão.** Iniciar a iteração de Contas e Família pelo cadastro, login e criação da Família na API.
 
+## Telas do MVP no Penpot
+
+Os desenhos estão no arquivo [Finanças — Contas e Família](https://design.penpot.app/#/workspace?file-id=7d3e61e0-34c6-81f6-8009-04275db4a6d0&page-id=b417b15d-570e-80c0-8009-04274bca0d64). Para testar a navegação, abra o modo de apresentação e selecione **Cadastrar primeira comprinha** ou **Cadastrar outra comprinha**.
+
+Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e entrada na Família, membros e convite, Início, menu lateral e o cadastro de Comprinhas com Pix, débito ou crédito. O protótipo inclui a seleção e o cadastro rápido de cartão, a escolha de parcelas, a confirmação e o retorno à lista com a parcela do mês.
+
+### Pendências de design
+
+- [ ] **Comprinhas.** Acrescentar filtros por pessoa e mês, detalhe da compra com o valor total e o cronograma de parcelas, edição e confirmação de exclusão.
+- [ ] **Cartões e faturas.** Desenhar lista, detalhe, edição e arquivamento de cartões, fatura mensal, parcelas em aberto e confirmação de pagamento. Reutilizar o cadastro rápido do fluxo de Comprinhas.
+- [ ] **Renda.** Desenhar renda por pessoa e consolidada da Família, cadastro e edição de renda recorrente, seleção do holerite em PDF e revisão dos dados extraídos.
+- [ ] **Chat e categorias.** Desenhar entrada por texto e voz, revisão e edição de lançamentos sugeridos, alternativa manual e gestão de categorias com criação, edição, exclusão e mesclagem.
+- [ ] **Notificações bancárias.** Desenhar pedido de permissão, escolha dos apps monitorados e revisão da compra detectada com ações para confirmar, editar ou ignorar.
+- [ ] **Painel e relatórios.** Desenhar resumo mensal de entradas, saídas e saldo, gastos por categoria e cartão, tendências e projeções, com filtros por pessoa e período.
+- [ ] **Configurações e dados.** Desenhar desbloqueio local, status e preferências de sincronização, sincronização manual, resolução de conflitos, exportação CSV e JSON, modo demonstração, limpeza de dados e exclusão de conta.
+- [ ] **Aparência.** Desenhar o acesso pelo menu lateral e o seletor **Sistema**, **Claro** e **Escuro**. Aplicar o índigo aprovado a todas as telas e estados do tema escuro, incluindo campos, listas vazias, seletores, diálogos e confirmações.
+
+**Próxima sessão de design.** Começar pelo detalhe da comprinha e conectar os caminhos de edição e exclusão à lista. Para validar a troca de tema no protótipo, começar por Início, menu lateral e Comprinhas. Ao concluir cada fluxo, conferir a navegação no Penpot e sincronizar a especificação correspondente.
+
 ## Iterações até a primeira versão
 
 ### 1. Base executável
