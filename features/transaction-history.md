@@ -1,5 +1,12 @@
 # Feature: Transaction History
 
+## Tela Transações
+
+O título visível da tela é **Transações**.
+
+- **Estado vazio.** Mostrar o título e a mensagem “Nenhuma transação por aqui.” no topo. Posicionar o botão **Ver família** mais abaixo, com um espaço maior após a mensagem.
+- **Com lançamentos.** Mostrar a lista abaixo do título, com os itens mais recentes primeiro. Posicionar **Ver família** depois da última transação, dentro da mesma área rolável. Conforme entram lançamentos, o botão desce com a lista e pode exigir rolagem para aparecer.
+
 ## Description
 Display chronological list of all recorded transactions with filtering and search capabilities.
 
