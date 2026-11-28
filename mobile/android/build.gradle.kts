@@ -1,6 +1,12 @@
 allprojects {
     repositories {
         google()
+        // Espelho do Maven Central hospedado pelo Google, consultado antes do
+        // original para reduzir o limite de requisicoes (HTTP 429) em IPs
+        // compartilhados como os runners do GitHub Actions.
+        maven {
+            url = uri("https://maven-central.storage-download.googleapis.com/maven2")
+        }
         mavenCentral()
     }
 }
