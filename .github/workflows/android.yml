@@ -46,7 +46,12 @@ jobs:
           cache-dependency-path: android/**/*.gradle.kts
 
       - name: Configurar SDK Android
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 36
+          build-tools: 35.0.0
+          cmake: false
+          ndk: false
 
       - name: Compilar, verificar lint e executar testes unitários
         run: ./gradlew --no-daemon :app:assembleDebug :app:lintDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest
