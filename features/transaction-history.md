@@ -9,10 +9,10 @@ O título visível da tela é **Comprinhas**. A tela lista compras e despesas. E
 
 ### Filtros da lista
 
-- O botão **Filtros** abre as opções de **Pessoa** e **Mês**. O padrão é **Toda a família** e **Este mês**. É possível selecionar um membro da família e um mês e aplicar as duas escolhas juntas.
+- O botão **Filtros** abre uma tela com dois campos, **Mês** e **Pessoa**. Cada campo mostra o valor selecionado ao lado do rótulo e abre uma lista rolável, como os seletores de cartão e parcelas. Exibir o mês e o ano no formato **MM/AAAA** no campo, nas opções e no resumo dos filtros. O padrão é **Toda a família** e o mês atual. As duas escolhas podem ser aplicadas juntas.
 - **Aplicar filtros** volta à lista com o resultado, o resumo da seleção e a contagem de filtros ativos. Para compras parceladas, o mês considera o vencimento de cada parcela. O filtro de pessoa usa a pessoa responsável pela compra.
 - Quando a combinação estiver sem resultados, mostrar uma mensagem com o recorte e oferecer **Limpar filtros**. Limpar restaura a família inteira e o mês atual.
-- O protótipo usa Raquel como membro de exemplo e permite alternar entre o mês atual e o anterior. A seleção de membros e meses no app deve usar os dados disponíveis.
+- O protótipo usa Raquel como membro de exemplo e permite alternar entre **11/2026** e **10/2026**. A seleção de membros e meses no app deve usar os dados disponíveis.
 
 ### Detalhe, edição e exclusão
 

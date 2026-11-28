@@ -19,7 +19,7 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 ### Pendências de design
 
 - [x] **Comprinhas.** Desenhar detalhe com total e cronograma de parcelas, edição e confirmação de exclusão. Conferidos no Penpot os links da lista e de Início, as voltas após salvar ou excluir e o cancelamento. A edição também demonstra a troca de cartão de crédito para Pix ou débito, e a alteração de duas parcelas para uma. Os links até a lista e o detalhe atualizados foram conferidos no Penpot.
-- [x] **Comprinhas.** Desenhar os filtros por pessoa e mês. Conferidos no Penpot os caminhos de aplicação por pessoa e mês, a combinação sem resultados e a limpeza dos filtros.
+- [x] **Comprinhas.** Desenhar os filtros por pessoa e mês. Conferidos no Penpot os caminhos de aplicação por pessoa e mês, a combinação sem resultados e a limpeza dos filtros. **Mês** e **Pessoa** abrem seletores em lista. O mês aparece no formato MM/AAAA.
 - [ ] **Comprinhas.** Detalhar os estados de pagamento único.
 - [ ] **Cartões e faturas.** Desenhar lista, detalhe, edição e arquivamento de cartões, fatura mensal, parcelas em aberto e confirmação de pagamento. Reutilizar o cadastro rápido do fluxo de Comprinhas.
 - [ ] **Renda.** Desenhar renda por pessoa e consolidada da Família, cadastro e edição de renda recorrente, seleção do holerite em PDF e revisão dos dados extraídos.
