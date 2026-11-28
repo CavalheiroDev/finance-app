@@ -131,7 +131,7 @@
 
 - Após entrar ou aceitar um convite, abrir **Início**. Mostrar o nome da pessoa autenticada e o ícone de perfil no canto superior direito. O botão **Menu** fica à esquerda.
 - Na seção **Famílias**, mostrar o nome cadastrado da família atual, como **Casa**, em 26 sp, negrito e alinhado à esquerda. A ação **Ver família** abre seus detalhes. O título da seção dá o contexto para o nome.
-- Mostrar até três **Últimas comprinhas** sobre uma superfície com fundo próprio, da mais recente para a mais antiga, com descrição e valor. Quando estiver vazia, mostrar o estado vazio. **Ver comprinhas** abre a lista completa de compras e despesas.
+- Mostrar até três **Últimas comprinhas** sobre uma superfície com fundo próprio, da mais recente para a mais antiga, com descrição e valor. Para compras parceladas, mostrar o valor da parcela do mês e sua posição no parcelamento, como **Parcela 1 de 2**. Quando estiver vazia, mostrar o estado vazio. **Ver comprinhas** abre a lista completa de compras e despesas.
 - O menu lateral está disponível em **Início**, **Família** e **Comprinhas**. Oferece acesso a essas telas e a **+ Nova comprinha**. **Fechar menu** retorna à tela de origem.
 
 ## Escopo da primeira versão (MVP)
