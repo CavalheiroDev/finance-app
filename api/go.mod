@@ -3,6 +3,7 @@ module github.com/CavalheiroDev/finance-app/api
 go 1.27.0
 
 require (
+	github.com/caarlos0/env/v11 v11.4.2
 	github.com/gin-gonic/gin v1.10.1
 	github.com/mattn/go-sqlite3 v1.14.32
 	go.uber.org/fx v1.24.0

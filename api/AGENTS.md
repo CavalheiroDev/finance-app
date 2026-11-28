@@ -11,6 +11,7 @@ Toda nova funcionalidade da API deve seguir a divisão por camada e, dentro de c
 | `application/<modulo>/<caso_de_uso>_service.go` | Implementa um caso de uso por arquivo, como `create_family_service.go`. As interfaces de persistência consumidas pelos services ficam no mesmo módulo de application. |
 | `domain/<modulo>/` | Contém as entidades e regras de negócio do módulo, independentes de HTTP, Fx e SQLite. |
 | `infra/<modulo>/` | Implementa os repositórios do módulo. As consultas de origem ficam em arquivos `.sql` e a saída do sqlc fica em `db/`. |
+| `infra/configs/configs.go` | Declara as configurações em structs Go. Use a tag `env` para o nome da variável e `envDefault` quando houver um valor padrão. O Fx injeta a configuração carregada. |
 | `infra/sqlite/` | Mantém a conexão, as migrações e o controle de versões do banco compartilhado. |
 | `di/app.go` | Monta as dependências e o ciclo de vida com Fx. O `cmd/api/main.go` chama `di.NewApp().Run()`. |
 

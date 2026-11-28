@@ -8,10 +8,10 @@ import (
 	"log"
 	"net"
 	"net/http"
-	"os"
 	"time"
 
 	healthapp "github.com/CavalheiroDev/finance-app/api/application/health"
+	"github.com/CavalheiroDev/finance-app/api/infra/configs"
 	healthinfra "github.com/CavalheiroDev/finance-app/api/infra/health"
 	"github.com/CavalheiroDev/finance-app/api/infra/sqlite"
 	"github.com/CavalheiroDev/finance-app/api/transport"
@@ -19,11 +19,6 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/fx"
 )
-
-type config struct {
-	httpAddr     string
-	databasePath string
-}
 
 var apiModule = fx.Options(
 	fx.StartTimeout(15*time.Second),
@@ -39,25 +34,11 @@ var apiModule = fx.Options(
 )
 
 func NewApp() *fx.App {
-	return fx.New(fx.Provide(loadConfig), apiModule)
+	return fx.New(fx.Provide(configs.Load), apiModule)
 }
 
-func loadConfig() config {
-	return config{
-		httpAddr:     envOrDefault("FINANCE_HTTP_ADDR", "127.0.0.1:8080"),
-		databasePath: envOrDefault("FINANCE_DB_PATH", "data/finance.sqlite3"),
-	}
-}
-
-func envOrDefault(name, fallback string) string {
-	if value := os.Getenv(name); value != "" {
-		return value
-	}
-	return fallback
-}
-
-func openDatabase(lifecycle fx.Lifecycle, cfg config) (*sql.DB, error) {
-	db, err := sqlite.Open(cfg.databasePath)
+func openDatabase(lifecycle fx.Lifecycle, cfg configs.Config) (*sql.DB, error) {
+	db, err := sqlite.Open(cfg.DatabasePath)
 	if err != nil {
 		return nil, err
 	}
@@ -74,9 +55,9 @@ func openDatabase(lifecycle fx.Lifecycle, cfg config) (*sql.DB, error) {
 	return db, nil
 }
 
-func registerHTTPServer(lifecycle fx.Lifecycle, shutdowner fx.Shutdowner, cfg config, router *gin.Engine) {
+func registerHTTPServer(lifecycle fx.Lifecycle, shutdowner fx.Shutdowner, cfg configs.Config, router *gin.Engine) {
 	server := &http.Server{
-		Addr:              cfg.httpAddr,
+		Addr:              cfg.HTTPAddr,
 		Handler:           router,
 		ReadHeaderTimeout: 5 * time.Second,
 	}

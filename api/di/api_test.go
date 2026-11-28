@@ -12,6 +12,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/CavalheiroDev/finance-app/api/infra/configs"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/fx"
 )
@@ -24,7 +25,7 @@ func TestHealthAfterRestart(t *testing.T) {
 	var initialDB *sql.DB
 	initial := fx.New(
 		apiModule,
-		fx.Supply(config{httpAddr: "127.0.0.1:0", databasePath: path}),
+		fx.Supply(configs.Config{HTTPAddr: "127.0.0.1:0", DatabasePath: path}),
 		fx.Populate(&initialDB),
 		fx.NopLogger,
 	)
@@ -44,7 +45,7 @@ func TestHealthAfterRestart(t *testing.T) {
 	var router *gin.Engine
 	reopened := fx.New(
 		apiModule,
-		fx.Supply(config{httpAddr: "127.0.0.1:0", databasePath: path}),
+		fx.Supply(configs.Config{HTTPAddr: "127.0.0.1:0", DatabasePath: path}),
 		fx.Populate(&reopenedDB, &router),
 		fx.NopLogger,
 	)
@@ -110,9 +111,9 @@ func TestStartupClosesDatabaseWhenHTTPAddressIsInUse(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	var db *sql.DB
-	app := fx.New(apiModule, fx.Supply(config{
-		httpAddr:     listener.Addr().String(),
-		databasePath: filepath.Join(t.TempDir(), "finance.sqlite3"),
+	app := fx.New(apiModule, fx.Supply(configs.Config{
+		HTTPAddr:     listener.Addr().String(),
+		DatabasePath: filepath.Join(t.TempDir(), "finance.sqlite3"),
 	}), fx.Populate(&db), fx.NopLogger)
 
 	if err := app.Err(); err != nil {

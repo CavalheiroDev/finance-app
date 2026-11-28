@@ -28,6 +28,8 @@ curl --fail http://127.0.0.1:8080/health
 
 O endpoint responde com HTTP 200 e `{"status":"ok"}` enquanto o banco estiver acessível. A API responde com HTTP 503 se a conexão com o banco falhar.
 
+As variáveis e os valores padrão são declarados nas tags da struct em [configs.go](infra/configs/configs.go). Uma variável ausente ou vazia usa o valor padrão definido ali.
+
 | Variável | Valor padrão | Uso |
 | --- | --- | --- |
 | `FINANCE_HTTP_ADDR` | `127.0.0.1:8080` | Endereço de escuta |
