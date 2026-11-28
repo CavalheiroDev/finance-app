@@ -27,6 +27,8 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 
 ### 3. Primeiro lançamento offline
 
+- **Design.** [Fluxo de lançamento manual](features/transaction-registration.md#telas-do-lançamento-manual) desenhado e conferido no Figma. Usar a especificação ao implementar o formulário, a revisão e a confirmação local.
+
 - [ ] Implementar a gravação local da transação e da operação pendente na mesma transação do Drift. Usar UUIDs, centavos e campos distintos para autor e responsável.
 - [ ] Entregar cadastro manual, categorias padrão, histórico, edição e exclusão, com filtros por pessoa e período.
 - **Validar.** Em modo avião, registrar uma despesa atribuída ao outro membro, fechar e reabrir o app e conferir os dados no histórico.

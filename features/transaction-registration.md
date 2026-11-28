@@ -19,6 +19,19 @@ Process and save transactions to the database after parsing user messages or man
 - Category selection from predefined list
 - Calendar picker for date
 
+### Telas do lançamento manual
+
+O fluxo começa pelo botão **+** em **Transações**. A referência usa 412 × 915 dp, com conteúdo rolável e ações no rodapé, acima da área segura. Quando o teclado abre, o campo em edição e a ação principal devem continuar acessíveis.
+
+| Tela | Conteúdo e comportamento |
+| --- | --- |
+| Novo lançamento | Tipo, valor, categoria, descrição, data e responsável. Sugerir a data atual e a própria pessoa como responsável. **Continuar** valida os campos. **Cancelar** retorna a Transações. |
+| Pagamento | Para despesas, escolher Pix, débito ou crédito. No crédito, exibir cartão, número de parcelas, juros totais e resumo das parcelas. Pix e débito seguem para revisão sem esses campos. |
+| Revisar lançamento | Mostrar valor com sinal e tipo, descrição, categoria, data, responsável e forma de pagamento. No crédito, mostrar cartão, parcelas e juros. **Voltar** preserva os dados. **Salvar lançamento** grava a transação e a operação pendente no Drift na mesma transação local. |
+| Lançamento salvo | Confirmar que o lançamento foi salvo no aparelho e mostrar o estado real da sincronização. **Ver transações** retorna à lista com o novo item. |
+
+O exemplo de crédito do desenho usa uma despesa de R$ 125,00 em 2 parcelas de R$ 62,50 sem juros. O cálculo segue as [regras de parcelamento do MVP](../specs/stage-1-mvp-spec.md#money-and-installment-rules).
+
 ## Transaction Data Structure
 ```json
 {
