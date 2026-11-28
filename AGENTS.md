@@ -1,6 +1,6 @@
 # Desenvolvimento do app de finanças
 
-Estas regras valem para todo o repositório. Na API, siga também as [regras de arquitetura](api/AGENTS.md).
+Estas regras valem para todo o repositório. Na API, siga também as [regras de arquitetura](api/AGENTS.md). No app Flutter, siga também as [regras de arquitetura](mobile/AGENTS.md).
 
 ## Branches e pull requests
 
