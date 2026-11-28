@@ -14,3 +14,4 @@ Estas regras valem para todo o repositório. Na API, siga também as [regras de 
 - Mantenha na mesma branch a documentação que mudou com a feature. Atualize a spec, a descrição da funcionalidade ou o README correspondente quando houver mudanças de comportamento, configuração ou instruções de execução.
 - Atualize o [plano de desenvolvimento](PLANO-DESENVOLVIMENTO.md) ao concluir uma sessão. Registre a entrega, a validação e o próximo passo. Marque uma tarefa como concluída depois de atender ao seu critério de validação.
 - Na API, toda feature deve seguir a estrutura definida em [api/AGENTS.md](api/AGENTS.md). Qualquer mudança nessa arquitetura exige aprovação explícita antes da implementação.
+- Ao atualizar as telas no Penpot, mantenha a especificação correspondente em sincronia. Remova quadros e elementos de versões substituídas depois de conferir que os fluxos e componentes ativos já usam a versão atual.
