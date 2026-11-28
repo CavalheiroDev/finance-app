@@ -1,0 +1,96 @@
+name: API
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Testes, lint e segurança
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: api
+    env:
+      CGO_ENABLED: '1'
+      GOTOOLCHAIN: local
+    steps:
+      - name: Obter código e histórico
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Configurar Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.x'
+          check-latest: true
+          cache-dependency-path: api/go.sum
+
+      - name: Validar o workflow
+        working-directory: .
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+      - name: Verificar formatação e análise estática
+        run: |
+          unformatted=$(gofmt -l .)
+          if [[ -n "$unformatted" ]]; then
+            printf 'Arquivos que precisam de gofmt:\n%s\n' "$unformatted"
+            exit 1
+          fi
+          go vet ./...
+
+      - name: Verificar dependências e arquivos gerados
+        run: |
+          go mod tidy -diff
+          go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1 generate
+          changes=$(git status --porcelain --untracked-files=all -- .)
+          if [[ -n "$changes" ]]; then
+            printf 'A saída do sqlc precisa ser atualizada no commit:\n%s\n' "$changes"
+            exit 1
+          fi
+
+      - name: Rodar testes e gerar cobertura
+        run: go test -race -count=1 -coverpkg=./... -coverprofile=coverage.out ./...
+
+      - name: Publicar relatório de cobertura
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: api-coverage
+          path: api/coverage.out
+          if-no-files-found: error
+
+      - name: Verificar vulnerabilidades Go
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+
+      - name: Buscar segredos no histórico
+        working-directory: .
+        run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 git --redact=100 --no-banner --log-opts=--all .
+
+      - name: Compilar a API
+        run: go build -trimpath -o "${RUNNER_TEMP}/finance-api" ./cmd/api
+
+      - name: Empacotar binário Linux amd64
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: tar -C "${RUNNER_TEMP}" -czf "${RUNNER_TEMP}/finance-api-linux-amd64.tar.gz" finance-api
+
+      - name: Publicar binário da API
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: finance-api-linux-amd64-${{ github.sha }}
+          path: ${{ runner.temp }}/finance-api-linux-amd64.tar.gz
+          if-no-files-found: error
