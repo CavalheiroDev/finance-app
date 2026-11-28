@@ -21,7 +21,7 @@ google-services.json
 *.keystore
 
 # Dados financeiros, documentos e exportações locais
-/data/
+data/
 /exports/
 /backups/
 /private/
