@@ -10,10 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/CavalheiroDev/finance-app/api/internal/database"
-	"github.com/CavalheiroDev/finance-app/api/internal/httpapi"
-	"github.com/CavalheiroDev/finance-app/api/internal/repository"
-	"github.com/CavalheiroDev/finance-app/api/internal/service"
+	"github.com/CavalheiroDev/finance-app/api/internal/di"
 )
 
 func main() {
@@ -29,15 +26,15 @@ func run(ctx context.Context) error {
 	startupCtx, cancelStartup := context.WithTimeout(ctx, 15*time.Second)
 	defer cancelStartup()
 
-	db, err := database.Open(startupCtx, envOrDefault("FINANCE_DB_PATH", "data/finance.sqlite3"))
+	api, err := di.NewAPI(startupCtx, envOrDefault("FINANCE_DB_PATH", "data/finance.sqlite3"))
 	if err != nil {
 		return err
 	}
-	defer db.Close()
+	defer api.Close()
 
 	server := &http.Server{
 		Addr:              envOrDefault("FINANCE_HTTP_ADDR", "127.0.0.1:8080"),
-		Handler:           httpapi.New(service.NewHealth(repository.NewHealth(db))),
+		Handler:           api.Handler,
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 

@@ -4,13 +4,17 @@ Uma única API REST em Go com Gin atende os dois celulares. O SQLite roda no mes
 
 ## Camadas da API
 
-Os endpoints seguem o fluxo **router → service → repository**. O ponto de entrada da API instancia as dependências.
+Os endpoints seguem o fluxo **router → service → repository**. Os services definem as interfaces de persistência que consomem. A infraestrutura implementa essas interfaces, e a camada de injeção conecta as implementações aos services por construtores Go.
 
 - **Router** (`api/internal/httpapi`) define as rotas, interpreta a requisição e converte o resultado do service em resposta HTTP.
-- **Service** (`api/internal/service`) reúne os casos de uso, as regras de negócio e as decisões de autorização e atomicidade.
-- **Repository** (`api/internal/repository`) executa as operações de persistência e implementa as transações de banco pedidas pelo service.
+- **Service** (`api/internal/service`) coordena os casos de uso e decide quais operações precisam ocorrer juntas. Depende do domínio quando o caso de uso exige regras de negócio.
+- **Domain** (`api/internal/domain`) receberá as entidades e regras de negócio na entrega de Contas e Família. Essas regras usam tipos Go e ficam independentes de HTTP e SQLite.
+- **Infra** (`api/internal/infra`) contém os adaptadores concretos. `infra/sqlite` implementa os repositórios e mantém a conexão, as migrações e as consultas.
+- **Injeção de dependências** (`api/internal/di`) abre o banco e conecta repositórios, services e router. O `cmd/api` cuida da configuração e do ciclo de vida do servidor HTTP.
 
-As consultas ficam em arquivos `.sql` em `api/internal/repository/queries`, agrupadas por assunto. O **sqlc** lê esses arquivos e o schema versionado e gera métodos Go tipados. Use `sqlc.arg(nome)` para nomear parâmetros quando o significado ou a ordem não forem evidentes. Os valores são vinculados pelo driver do SQLite. Faça alterações no SQL de origem e versione os arquivos gerados junto com ele. Consulte as [instruções de geração](../api/README.md#consultas-sql).
+O `GET /health` verifica a infraestrutura e já percorre as camadas de router, service e repository. Crie pacotes e interfaces conforme forem necessários aos casos de uso.
+
+As consultas ficam em arquivos `.sql` em `api/internal/infra/sqlite/queries`, agrupadas por assunto. O **sqlc** lê esses arquivos e o schema versionado e gera métodos Go tipados. Use `sqlc.arg(nome)` para nomear parâmetros quando o significado ou a ordem não forem evidentes. Os valores são vinculados pelo driver do SQLite. Faça alterações no SQL de origem e versione os arquivos gerados junto com ele. Consulte as [instruções de geração](../api/README.md#consultas-sql).
 
 ## Persistência
 

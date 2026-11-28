@@ -3,15 +3,17 @@ package service
 import (
 	"context"
 	"time"
-
-	"github.com/CavalheiroDev/finance-app/api/internal/repository"
 )
 
-type Health struct {
-	repository *repository.Health
+type HealthRepository interface {
+	Check(context.Context) error
 }
 
-func NewHealth(repository *repository.Health) *Health {
+type Health struct {
+	repository HealthRepository
+}
+
+func NewHealth(repository HealthRepository) *Health {
 	return &Health{repository: repository}
 }
 

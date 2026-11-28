@@ -1,4 +1,4 @@
-package database
+package sqlite
 
 import (
 	"context"
@@ -10,7 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/CavalheiroDev/finance-app/api/internal/repository/sqlitequeries"
+	"github.com/CavalheiroDev/finance-app/api/internal/infra/sqlite/sqlitequeries"
 	_ "github.com/mattn/go-sqlite3"
 )
 
