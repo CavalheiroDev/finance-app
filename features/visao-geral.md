@@ -127,6 +127,13 @@
 - Identificação do cartão no lançamento, compras à vista ou parceladas, juros e valor em aberto.
 - Gastos por cartão e consulta à fatura mensal.
 
+## Início e navegação
+
+- Após entrar ou aceitar um convite, abrir **Início**. Mostrar o nome da pessoa autenticada e o ícone de perfil no canto superior direito. O botão **Menu** fica à esquerda.
+- Na seção **Famílias**, mostrar o nome da Família ativa e a ação **Ver família** para abrir seus detalhes.
+- Mostrar até três **Últimas transações**, da mais recente para a mais antiga, com descrição, tipo, sinal e valor. Quando estiver vazia, mostrar o estado vazio. **Ver todas as transações** abre a lista completa.
+- O menu lateral está disponível em **Início**, **Família** e **Transações**. Oferece acesso a essas telas e a **+ Novo lançamento**. **Fechar menu** retorna à tela de origem.
+
 ## Escopo da primeira versão (MVP)
 
 [Plano de desenvolvimento e ponto de retomada](../PLANO-DESENVOLVIMENTO.md)

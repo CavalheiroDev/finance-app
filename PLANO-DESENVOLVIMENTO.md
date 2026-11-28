@@ -27,6 +27,8 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 
 ### 3. Primeiro lançamento offline
 
+- **Design da navegação.** [Início e menu lateral](features/visao-geral.md#início-e-navegação) desenhados e conectados ao protótipo do Figma.
+
 - **Design.** [Fluxo de lançamento manual](features/transaction-registration.md#telas-do-lançamento-manual) desenhado e conferido no Figma. Usar a especificação ao implementar o formulário, a revisão e a confirmação local.
 
 - [ ] Implementar a gravação local da transação e da operação pendente na mesma transação do Drift. Usar UUIDs, centavos e campos distintos para autor e responsável.
