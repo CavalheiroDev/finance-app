@@ -11,6 +11,8 @@ Estas regras valem para todo o repositório. Na API, siga também as [regras de 
 
 ## Documentação da entrega
 
+- Mantenha as telas no Figma e as especificações no repositório sincronizadas nos dois sentidos. Ao criar ou alterar uma tela, atualize ambos na mesma entrega. Antes de concluir, confira se títulos, textos, navegação, estados, ações e comportamento de layout correspondem. Registre no PR quais telas e documentos foram atualizados. Se faltar acesso ao Figma ou houver uma divergência pendente, registre o bloqueio no PR e mantenha a sincronização como pendente.
+
 - Mantenha na mesma branch a documentação que mudou com a feature. Atualize a spec, a descrição da funcionalidade ou o README correspondente quando houver mudanças de comportamento, configuração ou instruções de execução.
 - Atualize o [plano de desenvolvimento](PLANO-DESENVOLVIMENTO.md) ao concluir uma sessão. Registre a entrega, a validação e o próximo passo. Marque uma tarefa como concluída depois de atender ao seu critério de validação.
 - Na API, toda feature deve seguir a estrutura definida em [api/AGENTS.md](api/AGENTS.md). Qualquer mudança nessa arquitetura exige aprovação explícita antes da implementação.
