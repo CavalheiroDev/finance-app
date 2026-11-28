@@ -7,16 +7,17 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 ## Ponto de retomada
 
 - **Já definido.** App Android em Kotlin com Compose e Room, API Go com Gin e SQLite, contas individuais na mesma Família, valores em centavos e sincronização com fila persistente, cursor e revisão de conflitos.
-- **Estado atual.** A [base da API Go](api/README.md) foi validada com Go 1.27.4. As dependências foram resolvidas, os testes e o build passaram, e `GET /health` respondeu com HTTP 200 em duas inicializações sobre o mesmo banco SQLite.
-- **Próxima sessão.** Criar o projeto Android mínimo com Kotlin, Compose e Room. Validar o build e abrir o app em um emulador ou celular para concluir a iteração 1.
+- **Estado atual.** A [base da API Go](api/README.md) foi validada com Go 1.27.4. A [base Android](android/README.md) compila com o Gradle Wrapper, abre a tela de transações em um emulador e tem persistência local validada com Room.
+- **Próxima sessão.** Iniciar a iteração de Contas e Família pelo cadastro, login e criação da Família na API.
 
 ## Iterações até a primeira versão
 
 ### 1. Base executável
 
 - [x] Criar a API Go/Gin, configuração local, migrações SQLite versionadas e endpoint de saúde.
-- [ ] Criar o app Kotlin/Compose, configurar o Room e documentar como compilar e executar os dois projetos.
+- [x] Criar o app Kotlin/Compose, configurar o Room e documentar como compilar e executar os dois projetos.
 - **Validar.** A API inicia com um SQLite vazio e o app abre em um emulador ou celular. A migração pode ser executada novamente sobre o mesmo banco sem reaplicar alterações.
+- **Validação Android.** Os APKs do app e de instrumentação foram gerados e o lint passou sem erros. No emulador API 36, a tela exibiu o histórico vazio, e o teste do Room confirmou que um lançamento é recuperado após fechar e reabrir o banco.
 
 ### 2. Contas e Família
 

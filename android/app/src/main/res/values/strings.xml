@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Finanças</string>
+    <string name="transactions_title">Transações</string>
+    <string name="transactions_empty">Nenhuma transação registrada.</string>
+</resources>
