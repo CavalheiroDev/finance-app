@@ -21,16 +21,16 @@ Process and save transactions to the database after parsing user messages or man
 
 ### Telas do lançamento manual
 
-No protótipo, o fluxo **Entrada e cadastro** começa em Entrar e dá acesso aos caminhos de criação da Família ou entrada por convite. O fluxo **Primeiro lançamento** começa em Transações vazias. A ação **+ Novo lançamento** está disponível com ou sem lançamentos. **Cancelar** volta ao estado de Transações de origem e **Ver transações**, após salvar, abre a lista preenchida. O protótipo demonstra o caminho de uma despesa no crédito com dados de exemplo.
+No protótipo, o fluxo **Entrada e cadastro** começa em Entrar e dá acesso aos caminhos de criação da Família ou entrada por convite. O fluxo **Primeiro lançamento** começa em Comprinhas vazias. A ação **+ Novo lançamento** está disponível com ou sem lançamentos. **Cancelar** volta ao estado de Comprinhas de origem e **Ver comprinhas**, após salvar, abre a lista preenchida. O protótipo demonstra o caminho de uma despesa no crédito com dados de exemplo.
 
-O fluxo começa pelo botão **+** em **Transações**. A referência usa 412 × 915 dp, com conteúdo rolável e ações no rodapé, acima da área segura. Quando o teclado abre, o campo em edição e a ação principal devem continuar acessíveis.
+O fluxo começa pelo botão **+** em **Comprinhas**. A referência usa 412 × 915 dp, com conteúdo rolável e ações no rodapé, acima da área segura. Quando o teclado abre, o campo em edição e a ação principal devem continuar acessíveis.
 
 | Tela | Conteúdo e comportamento |
 | --- | --- |
-| Novo lançamento | Tipo, valor, categoria, descrição, data e responsável. Sugerir a data atual e a própria pessoa como responsável. **Continuar** valida os campos. **Cancelar** retorna a Transações. |
+| Novo lançamento | Tipo, valor, categoria, descrição, data e responsável. Sugerir a data atual e a própria pessoa como responsável. **Continuar** valida os campos. **Cancelar** retorna a Comprinhas. |
 | Pagamento | Para despesas, escolher Pix, débito ou crédito. No crédito, exibir cartão, número de parcelas, juros totais e resumo das parcelas. Pix e débito seguem para revisão sem esses campos. |
 | Revisar lançamento | Mostrar valor com sinal e tipo, descrição, categoria, data, responsável e forma de pagamento. No crédito, mostrar cartão, parcelas e juros. **Voltar** preserva os dados. **Salvar lançamento** grava a transação e a operação pendente no Drift na mesma transação local. |
-| Lançamento salvo | Confirmar que o lançamento foi salvo no aparelho e mostrar o estado real da sincronização. **Ver transações** retorna à lista com o novo item. |
+| Lançamento salvo | Confirmar que o lançamento foi salvo no aparelho e mostrar o estado real da sincronização. **Ver comprinhas** retorna à lista. As despesas aparecem em Comprinhas e as entradas ficam fora dessa lista. |
 
 O exemplo de crédito do desenho usa uma despesa de R$ 125,00 em 2 parcelas de R$ 62,50 sem juros. O cálculo segue as [regras de parcelamento do MVP](../specs/stage-1-mvp-spec.md#money-and-installment-rules).
 
