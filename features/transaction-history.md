@@ -21,6 +21,7 @@ O título visível da tela é **Comprinhas**. A tela lista compras e despesas. E
 - Quando houver parcelas pagas, a edição permite corrigir somente **Descrição** e **Categoria**. Valor, data, forma de pagamento, cartão e parcelas ficam bloqueados. Salvar mantém o cronograma, o saldo em aberto e os valores das faturas já pagas. Renegociar parcelas em aberto é um fluxo separado, fora desta entrega.
 - **Excluir comprinha** abre uma confirmação. Se houver parcelas, informar que a exclusão abrange a compra inteira e suas parcelas. **Cancelar** fecha a confirmação e mantém o detalhe aberto. Ao confirmar, voltar à lista sem a compra.
 - No Penpot, o exemplo **Mercado** demonstra o detalhe parcelado, uma alteração de descrição, a troca de crédito para Pix ou débito, a alteração de duas parcelas para uma e a exclusão. Ao mudar de 2 × R$ 62,50 para 1 × R$ 125,00 no protótipo, a lista passa a mostrar o valor integral, e o detalhe mantém o cartão e mostra o novo parcelamento. Os dados do protótipo são preenchidos para demonstrar os caminhos.
+- No Penpot, o exemplo **Notebook** demonstra a edição com parcelas pagas: o detalhe mostra o cronograma cortado pela rolagem com o botão **Editar comprinha** sempre visível abaixo, a edição limita os campos a descrição e categoria com o pagamento em leitura, e salvar volta ao detalhe com a descrição corrigida.
 
 ## Description
 Display chronological list of all recorded transactions with filtering and search capabilities.
