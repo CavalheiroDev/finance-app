@@ -7,16 +7,17 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 ## Ponto de retomada
 
 - **Já definido.** App Android em Flutter (Dart) com Riverpod e Drift, API Go com Gin e SQLite, contas individuais na mesma Família, valores em centavos e sincronização com fila persistente, cursor e revisão de conflitos. A leitura de notificações usa um plugin próprio em Kotlin via platform channel sobre o `NotificationListenerService`.
-- **Estado atual.** A [base da API Go](api/README.md) foi validada com Go 1.27.4. O ambiente local está configurado com Flutter 3.50.1 stable, JDK Temurin 21 e Android SDK Platform 36. O app em Flutter ainda não foi criado; a base Android nativa (Kotlin/Compose/Room) do PR #4 foi descartada com a migração.
-- **Próxima sessão.** Criar a base do app Flutter na pasta `mobile/` com Riverpod e Drift, incluindo o workflow de CI do Flutter.
+- **Estado atual.** A [base da API Go](api/README.md) foi validada com Go 1.27.4. A [base do app Flutter](mobile/README.md) foi criada na pasta `mobile/` com Riverpod, Drift e tela de histórico com estado vazio, validada por testes de persistência e de tela. O ambiente local usa Flutter 3.50.1 stable, JDK Temurin 21 e Android SDK Platform 36.
+- **Próxima sessão.** Iniciar a iteração de Contas e Família pelo cadastro, login e criação da Família na API.
 
 ## Iterações até a primeira versão
 
 ### 1. Base executável
 
 - [x] Criar a API Go/Gin, configuração local, migrações SQLite versionadas e endpoint de saúde.
-- [ ] Criar o app Flutter com Riverpod, configurar o Drift e documentar como compilar e executar os dois projetos.
+- [x] Criar o app Flutter com Riverpod, configurar o Drift e documentar como compilar e executar os dois projetos.
 - **Validar.** A API inicia com um SQLite vazio e o app abre em um emulador ou celular. A migração pode ser executada novamente sobre o mesmo banco sem reaplicar alterações. No app, um lançamento gravado é recuperado após fechar e reabrir o banco local.
+- **Validação do app.** O `flutter analyze` passou sem issues e os cinco testes passaram: os três de persistência confirmam que um lançamento é recuperado após fechar e reabrir o banco, que o histórico ordena do mais recente para o mais antigo e que regravar a mesma transação não duplica o registro; os dois de tela confirmam o estado vazio e a exibição de um lançamento com valor em reais. O APK de debug foi compilado com JDK 21, instalado e aberto no emulador Android 36 (Pixel 7): o app ficou em primeiro plano, criou o banco local pelo Drift e não registrou erros no logcat.
 
 ### 2. Contas e Família
 
@@ -79,3 +80,4 @@ No início de cada sessão, ler o ponto de retomada e escolher uma tarefa penden
 | GitHub Actions | [Workflow da API](.github/workflows/api.yml) com lint, testes, cobertura, segurança e artefato para a main | Verificações executadas localmente. Dependências com alertas foram atualizadas e o pacote Linux foi validado | Criar o projeto Android mínimo e adicionar seus checks ao CI quando houver build |
 | Migração para Flutter | PR #4 (base Android nativa) fechado. Stack definido: Riverpod, Drift com drift_flutter, dio, go_router, workmanager, flutter_secure_storage, fl_chart e speech_to_text. Leitura de notificações mantida com plugin via platform channel | Versões estáveis mais recentes conferidas no pub.dev (Flutter 3.50.1, Dart 3.14, Riverpod 3.5, Drift 2.35). Ambiente local com JDK Temurin 21 e Android SDK 36 validado pelo flutter doctor | Abrir o PR com o CI da API separado em jobs e atualizar as documentações |
 | Separação do CI da API | Workflow da API dividido em jobs por verificação: actionlint, analysis, generated, tests, vulnerabilities, secrets e build | Mesma configuração que passou verde no PR #4, sem nenhum arquivo do app Android nativo | Criar a base do app Flutter com Riverpod e Drift e adicionar seu CI |
+| Base do app Flutter | App criado em `mobile/` com Riverpod, Drift, `material_ui` e arquitetura em camadas documentada em `mobile/AGENTS.md`. Tela de histórico com estado vazio e valores em centavos formatados em reais. Workflow do Flutter com formatação, análise, código gerado, testes com cobertura e APK | `flutter analyze` sem issues e cinco testes passando, incluindo recuperação de um lançamento após fechar e reabrir o banco. APK de debug compilado com JDK 21 e aberto no emulador Android 36: app em primeiro plano, banco Drift criado e logcat sem erros. Workflow validado com actionlint | Iniciar a iteração de Contas e Família (cadastro, login e criação da Família na API) |
