@@ -140,7 +140,7 @@ Deliver the first private Android release for the couple. The MVP includes all t
 - **NOVO**: Usuário consegue ver "quanto ainda falta pagar" em parcelas após lançamento
 
 ## Technical Requirements
-- **Backend**: Go 1.21+, Gin, SQLite
+- **Backend**: Go 1.27+, Gin, SQLite
 - **Frontend**: Kotlin 1.9+, Jetpack Compose 1.6+
 - **Local DB**: Room (SQLite)
 - **Auth**: Individual accounts with a Family invitation

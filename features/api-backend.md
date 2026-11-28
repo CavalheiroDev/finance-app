@@ -2,6 +2,19 @@
 
 Uma única API REST em Go com Gin atende os dois celulares. O SQLite roda no mesmo servidor, em um volume persistente. Room continua sendo o banco local de cada aparelho.
 
+## Camadas da API
+
+As pastas na raiz da API representam as camadas. Dentro de cada camada, os arquivos são agrupados por módulo. Os endpoints seguem o fluxo **router → controller → service → repository**, com injeção de dependências via Fx.
+
+- `api/transport/router.go` registra as rotas. Cada módulo mantém `routes.go`, um controller por caso de uso e os tipos HTTP em `dto.go` quando necessários.
+- `api/application/<modulo>/` mantém um service por caso de uso e as interfaces de persistência usadas pelos services. `api/domain/<modulo>/` mantém as entidades e regras de negócio.
+- `api/infra/<modulo>/` mantém os repositórios e as consultas do módulo. `api/infra/sqlite/` concentra a conexão e as migrações compartilhadas.
+- `api/di/app.go` conecta as dependências. O Fx aplica as migrações antes de iniciar o HTTP e encerra o servidor antes de fechar o banco.
+
+O `GET /health` é a primeira referência dessa estrutura. Todas as novas funcionalidades da API devem seguir as [regras de arquitetura](../api/AGENTS.md). Qualquer mudança no desenho exige aprovação explícita antes da implementação.
+
+O **sqlc** gera métodos Go tipados em `infra/<modulo>/db/` a partir das consultas `.sql` e do schema versionado. Use `sqlc.arg(nome)` para nomear parâmetros quando o significado ou a ordem não forem evidentes. Os valores são vinculados pelo driver do SQLite. Consulte as [instruções de geração](../api/README.md#consultas-sql).
+
 ## Persistência
 
 - O schema e suas mudanças são aplicados por migrações SQL versionadas.

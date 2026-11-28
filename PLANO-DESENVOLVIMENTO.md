@@ -7,14 +7,14 @@ O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e 
 ## Ponto de retomada
 
 - **Já definido.** App Android em Kotlin com Compose e Room, API Go com Gin e SQLite, contas individuais na mesma Família, valores em centavos e sincronização com fila persistente, cursor e revisão de conflitos.
-- **Estado atual.** O repositório contém as specs e as descrições das funcionalidades. A implementação começa na iteração 1.
-- **Próxima sessão.** Conferir o ambiente local e criar a base da API Go. Subir `GET /health`, executar uma migração em um arquivo SQLite temporário e verificar que a API e os testes rodam do zero. Se houver tempo, criar o projeto Android mínimo e verificar o build.
+- **Estado atual.** A [base da API Go](api/README.md) foi validada com Go 1.27.4. As dependências foram resolvidas, os testes e o build passaram, e `GET /health` respondeu com HTTP 200 em duas inicializações sobre o mesmo banco SQLite.
+- **Próxima sessão.** Criar o projeto Android mínimo com Kotlin, Compose e Room. Validar o build e abrir o app em um emulador ou celular para concluir a iteração 1.
 
 ## Iterações até a primeira versão
 
 ### 1. Base executável
 
-- [ ] Criar a API Go/Gin, configuração local, migrações SQLite versionadas e endpoint de saúde.
+- [x] Criar a API Go/Gin, configuração local, migrações SQLite versionadas e endpoint de saúde.
 - [ ] Criar o app Kotlin/Compose, configurar o Room e documentar como compilar e executar os dois projetos.
 - **Validar.** A API inicia com um SQLite vazio e o app abre em um emulador ou celular. A migração pode ser executada novamente sobre o mesmo banco sem reaplicar alterações.
 
@@ -74,3 +74,4 @@ No início de cada sessão, ler o ponto de retomada e escolher uma tarefa penden
 | Sessão | Entrega ou decisão | Verificação | Próxima ação |
 | --- | --- | --- | --- |
 | Planejamento | Escopo do MVP, arquitetura e ordem de implementação definidos | Plano conferido com as três specs | Criar e validar a base da API Go com SQLite |
+| Base da API | Rota de saúde, configuração e primeira migração SQLite implementadas | Build e testes passaram. Duas inicializações retornaram HTTP 200 e deixaram uma única migração registrada | Criar e validar o projeto Android mínimo |

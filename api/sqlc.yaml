@@ -1,0 +1,18 @@
+version: "2"
+sql:
+  - engine: sqlite
+    schema: infra/sqlite/bootstrap.sql
+    queries: infra/sqlite/queries
+    gen:
+      go:
+        package: db
+        out: infra/sqlite/db
+        omit_unused_structs: true
+  - engine: sqlite
+    schema: infra/sqlite/migrations
+    queries: infra/health/queries.sql
+    gen:
+      go:
+        package: db
+        out: infra/health/db
+        omit_unused_structs: true
