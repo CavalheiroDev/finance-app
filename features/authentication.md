@@ -15,11 +15,11 @@ A referência de desenho usa 412 × 915 dp. Cada tela tem um título próprio. O
 
 | Tela | Conteúdo e ações | Alinhamento |
 | --- | --- | --- |
-| Entrar | Usuário, senha, **Entrar** e **Criar conta**. Ao autenticar, abrir Transações. | Centralizar verticalmente o bloco completo quando houver espaço. |
+| Entrar | Usuário, senha, **Entrar** e **Criar conta**. Ao autenticar, abrir Início. | Centralizar verticalmente o bloco completo quando houver espaço. |
 | Criar conta | Nome, usuário, senha, **Continuar** e **Voltar**. Continuar leva à escolha da Família. | Posicionar o bloco um pouco acima do centro e permitir rolagem. |
 | Sua família | **Criar uma família** e **Entrar com convite**. | Centralizar o título e as ações como um bloco. |
 | Criar família | Nome da família, **Criar família** e **Voltar**. A confirmação conclui o cadastro e cria a Família. | Centralizar verticalmente o bloco completo quando houver espaço. |
-| Entrar com convite | Código, **Entrar na família** e **Voltar**. A confirmação conclui o cadastro e vincula a conta à Família. | Centralizar verticalmente o bloco completo quando houver espaço. |
+| Entrar com convite | Código, **Entrar na família** e **Voltar**. A confirmação conclui o cadastro e vincula a conta à Família e abre Início. | Centralizar verticalmente o bloco completo quando houver espaço. |
 | Família | Nome, membros, convite quando disponível e **Abrir transações**. Mostrar que o convite é de uso único e vale por 24 horas. | Deixar os dados no topo e a ação de navegação no rodapé, acima da área segura. |
 
 ## Identidade e permissões
