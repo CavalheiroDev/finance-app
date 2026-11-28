@@ -4,7 +4,7 @@ O app usa Kotlin, Jetpack Compose e Room. A tela inicial apresenta o histórico 
 
 ## Compilar
 
-Na pasta `android`, use JDK 17, Android SDK Platform 36 e Build Tools 35.0.0. Configure `JAVA_HOME` e `ANDROID_HOME` para apontar para as instalações locais, ou abra a pasta no Android Studio com esses componentes instalados. O Gradle Wrapper baixa a distribuição Gradle verificada pelo checksum do projeto.
+Na pasta `android`, use JDK 21, Android SDK Platform 36 e Build Tools 35.0.0. Configure `JAVA_HOME` e `ANDROID_HOME` para apontar para as instalações locais, ou abra a pasta no Android Studio com esses componentes instalados. O Gradle Wrapper baixa a distribuição Gradle verificada pelo checksum do projeto.
 
 ```sh
 ./gradlew :app:assembleDebug :app:lintDebug
