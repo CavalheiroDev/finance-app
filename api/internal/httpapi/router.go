@@ -1,22 +1,18 @@
 package httpapi
 
 import (
-	"context"
-	"database/sql"
 	"net/http"
-	"time"
+
+	"github.com/CavalheiroDev/finance-app/api/internal/service"
 
 	"github.com/gin-gonic/gin"
 )
 
-func New(db *sql.DB) http.Handler {
+func New(health *service.Health) http.Handler {
 	router := gin.New()
 	router.Use(gin.Recovery())
 	router.GET("/health", func(c *gin.Context) {
-		ctx, cancel := context.WithTimeout(c.Request.Context(), time.Second)
-		defer cancel()
-
-		if err := db.PingContext(ctx); err != nil {
+		if err := health.Check(c.Request.Context()); err != nil {
 			c.JSON(http.StatusServiceUnavailable, gin.H{"status": "unavailable"})
 			return
 		}

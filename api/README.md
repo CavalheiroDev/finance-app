@@ -34,3 +34,16 @@ O endpoint responde com HTTP 200 e `{"status":"ok"}` enquanto o banco estiver ac
 | `FINANCE_DB_PATH` | `data/finance.sqlite3` | Caminho do arquivo SQLite, relativo ao diretório de execução |
 
 Na inicialização, a API aplica os arquivos SQL em ordem pelo prefixo numérico e registra cada versão no SQLite. Para adicionar uma migração, crie o próximo arquivo em [migrations](internal/database/migrations/).
+
+## Consultas SQL
+
+Os endpoints seguem **router → service → repository**. Escreva as consultas em [arquivos SQL](internal/repository/queries/) e passe os parâmetros pelos métodos tipados gerados pelo sqlc. As [regras da API](../features/api-backend.md#camadas-da-api) descrevem as responsabilidades de cada camada.
+
+Para regenerar o código após editar o SQL ou o schema, execute na pasta `api`:
+
+```sh
+go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1 generate
+go test ./...
+```
+
+Inclua o SQL e a saída gerada em `internal/repository/sqlitequeries` na mesma mudança. O build da API usa esses arquivos Go e pode rodar sem o gerador instalado.

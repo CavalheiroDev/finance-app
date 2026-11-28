@@ -12,6 +12,8 @@ import (
 
 	"github.com/CavalheiroDev/finance-app/api/internal/database"
 	"github.com/CavalheiroDev/finance-app/api/internal/httpapi"
+	"github.com/CavalheiroDev/finance-app/api/internal/repository"
+	"github.com/CavalheiroDev/finance-app/api/internal/service"
 )
 
 func main() {
@@ -35,7 +37,7 @@ func run(ctx context.Context) error {
 
 	server := &http.Server{
 		Addr:              envOrDefault("FINANCE_HTTP_ADDR", "127.0.0.1:8080"),
-		Handler:           httpapi.New(db),
+		Handler:           httpapi.New(service.NewHealth(repository.NewHealth(db))),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 

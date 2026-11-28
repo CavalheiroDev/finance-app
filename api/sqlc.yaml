@@ -1,0 +1,11 @@
+version: "2"
+sql:
+  - engine: sqlite
+    schema:
+      - internal/database/bootstrap.sql
+      - internal/database/migrations
+    queries: internal/repository/queries
+    gen:
+      go:
+        package: sqlitequeries
+        out: internal/repository/sqlitequeries

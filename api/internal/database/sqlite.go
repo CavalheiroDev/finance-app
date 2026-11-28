@@ -4,13 +4,18 @@ import (
 	"context"
 	"database/sql"
 	"embed"
+	"errors"
 	"fmt"
 	"net/url"
 	"os"
 	"path/filepath"
 
+	"github.com/CavalheiroDev/finance-app/api/internal/repository/sqlitequeries"
 	_ "github.com/mattn/go-sqlite3"
 )
+
+//go:embed bootstrap.sql
+var bootstrap string
 
 //go:embed migrations/*.sql
 var migrations embed.FS
@@ -54,26 +59,19 @@ func migrate(ctx context.Context, db *sql.DB) error {
 	}
 	defer tx.Rollback()
 
-	if _, err := tx.ExecContext(ctx, `
-		CREATE TABLE IF NOT EXISTS schema_migrations (
-			version TEXT PRIMARY KEY NOT NULL,
-			applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-		)
-	`); err != nil {
+	if _, err := tx.ExecContext(ctx, bootstrap); err != nil {
 		return err
 	}
+	queries := sqlitequeries.New(tx)
 
 	for _, entry := range entries {
 		version := entry.Name()
-		var applied bool
-		err := tx.QueryRowContext(ctx, `
-			SELECT EXISTS (SELECT 1 FROM schema_migrations WHERE version = ?)
-		`, version).Scan(&applied)
-		if err != nil {
-			return fmt.Errorf("check migration %s: %w", version, err)
-		}
-		if applied {
+		_, err := queries.FindAppliedMigration(ctx, version)
+		if err == nil {
 			continue
+		}
+		if !errors.Is(err, sql.ErrNoRows) {
+			return fmt.Errorf("check migration %s: %w", version, err)
 		}
 
 		script, err := migrations.ReadFile("migrations/" + version)
@@ -83,7 +81,7 @@ func migrate(ctx context.Context, db *sql.DB) error {
 		if _, err := tx.ExecContext(ctx, string(script)); err != nil {
 			return fmt.Errorf("apply migration %s: %w", version, err)
 		}
-		if _, err := tx.ExecContext(ctx, "INSERT INTO schema_migrations (version) VALUES (?)", version); err != nil {
+		if err := queries.RecordMigration(ctx, version); err != nil {
 			return fmt.Errorf("record migration %s: %w", version, err)
 		}
 	}

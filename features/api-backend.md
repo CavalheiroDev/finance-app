@@ -2,6 +2,16 @@
 
 Uma única API REST em Go com Gin atende os dois celulares. O SQLite roda no mesmo servidor, em um volume persistente. Room continua sendo o banco local de cada aparelho.
 
+## Camadas da API
+
+Os endpoints seguem o fluxo **router → service → repository**. O ponto de entrada da API instancia as dependências.
+
+- **Router** (`api/internal/httpapi`) define as rotas, interpreta a requisição e converte o resultado do service em resposta HTTP.
+- **Service** (`api/internal/service`) reúne os casos de uso, as regras de negócio e as decisões de autorização e atomicidade.
+- **Repository** (`api/internal/repository`) executa as operações de persistência e implementa as transações de banco pedidas pelo service.
+
+As consultas ficam em arquivos `.sql` em `api/internal/repository/queries`, agrupadas por assunto. O **sqlc** lê esses arquivos e o schema versionado e gera métodos Go tipados. Use `sqlc.arg(nome)` para nomear parâmetros quando o significado ou a ordem não forem evidentes. Os valores são vinculados pelo driver do SQLite. Faça alterações no SQL de origem e versione os arquivos gerados junto com ele. Consulte as [instruções de geração](../api/README.md#consultas-sql).
+
 ## Persistência
 
 - O schema e suas mudanças são aplicados por migrações SQL versionadas.

@@ -9,6 +9,8 @@ import (
 	"testing"
 
 	"github.com/CavalheiroDev/finance-app/api/internal/database"
+	"github.com/CavalheiroDev/finance-app/api/internal/repository"
+	"github.com/CavalheiroDev/finance-app/api/internal/service"
 )
 
 func TestHealthAfterRestart(t *testing.T) {
@@ -64,7 +66,7 @@ func TestHealthAfterRestart(t *testing.T) {
 		t.Fatalf("organization name = %q", name)
 	}
 
-	router := New(reopened)
+	router := New(service.NewHealth(repository.NewHealth(reopened)))
 	req := httptest.NewRequest(http.MethodGet, "/health", nil)
 	response := httptest.NewRecorder()
 	router.ServeHTTP(response, req)
