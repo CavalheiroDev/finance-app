@@ -52,6 +52,13 @@ DELETE /cartoes/:id          # Archive card
 
 O seletor de cartões em [Nova comprinha](transaction-registration.md#telas-de-comprinhas) reutiliza o cadastro. Após salvar, o cartão novo fica selecionado e a pessoa volta à compra com os dados preservados.
 
+## Telas de cartões e faturas
+
+- **Cartões**, no menu lateral, mostra os cartões da Família com nome, final e valor da fatura do mês. Tocar no cartão abre a fatura. **Ver dados do cartão** mostra titular, fechamento e vencimento.
+- **Fatura do mês** mostra cartão, competência no formato MM/AAAA, total, vencimento e situação. Cada linha exibe o valor da parcela daquele ciclo e sua posição no parcelamento. Tocar na linha abre o detalhe da comprinha. **Voltar** retorna à fatura.
+- **Registrar pagamento** abre uma confirmação com a competência e o valor. Confirmar marca a fatura como paga e dá baixa nas parcelas desse ciclo conforme as regras do MVP, sem duplicar a despesa. A projeção do mês seguinte continua disponível.
+- No Penpot, o cartão de exemplo usa a fatura de 11/2026, com **Mercado · Parcela 1 de 2**, no valor de R$ 62,50. O cadastro rápido segue disponível no fluxo de Comprinhas.
+
 ## Transaction Registration with Card Support
 
 ### Updated Transaction Flow

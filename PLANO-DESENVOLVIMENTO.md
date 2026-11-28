@@ -20,8 +20,9 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 
 - [x] **Comprinhas.** Desenhar detalhe com total e cronograma de parcelas, edição e confirmação de exclusão. Conferidos no Penpot os links da lista e de Início, as voltas após salvar ou excluir e o cancelamento. A edição também demonstra a troca de cartão de crédito para Pix ou débito, e a alteração de duas parcelas para uma. Os links até a lista e o detalhe atualizados foram conferidos no Penpot.
 - [x] **Comprinhas.** Desenhar os filtros por pessoa e mês. Conferidos no Penpot os caminhos de aplicação por pessoa e mês, a combinação sem resultados e a limpeza dos filtros. **Mês** e **Pessoa** abrem seletores em lista. O mês aparece no formato MM/AAAA. A tela também filtra por forma de pagamento e cartão. As listagens de Comprinhas e o resumo de Início mostram como cada compra foi paga e usam uma seta para indicar que a linha abre o detalhe.
-- [ ] **Comprinhas.** Detalhar os estados de pagamento único.
-- [ ] **Cartões e faturas.** Desenhar lista, detalhe, edição e arquivamento de cartões, fatura mensal, parcelas em aberto e confirmação de pagamento. Reutilizar o cadastro rápido do fluxo de Comprinhas.
+- [x] **Comprinhas.** Validar o fluxo principal em tema claro. Mercado cobre edição e exclusão, e Farmácia e Padaria ilustram o detalhe de pagamentos únicos.
+- [x] **Cartões e faturas.** Desenhar a lista, os dados do cartão, a fatura mensal e o pagamento. O protótipo conecta a parcela ao detalhe da comprinha e demonstra a fatura paga.
+- [ ] **Cartões e faturas.** Completar cadastro a partir da lista, edição, arquivamento, estado sem cartões e consulta a outros meses. Reutilizar o cadastro rápido de Comprinhas.
 - [ ] **Renda.** Desenhar renda por pessoa e consolidada da Família, cadastro e edição de renda recorrente, seleção do holerite em PDF e revisão dos dados extraídos.
 - [ ] **Chat e categorias.** Desenhar entrada por texto e voz, revisão e edição de lançamentos sugeridos, alternativa manual e gestão de categorias com criação, edição, exclusão e mesclagem.
 - [ ] **Notificações bancárias.** Desenhar pedido de permissão, escolha dos apps monitorados e revisão da compra detectada com ações para confirmar, editar ou ignorar.
@@ -29,7 +30,7 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 - [ ] **Configurações e dados.** Desenhar desbloqueio local, status e preferências de sincronização, sincronização manual, resolução de conflitos, exportação CSV e JSON, modo demonstração, limpeza de dados e exclusão de conta.
 - [ ] **Aparência.** Desenhar o acesso pelo menu lateral e o seletor **Sistema**, **Claro** e **Escuro**. Aplicar o índigo aprovado a todas as telas e estados do tema escuro, incluindo campos, listas vazias, seletores, diálogos e confirmações.
 
-**Próxima sessão de design.** Avançar para Cartões e faturas. Para validar a troca de tema no protótipo, começar por Início, menu lateral e Comprinhas. Ao concluir cada fluxo, conferir a navegação no Penpot e sincronizar a especificação correspondente.
+**Próxima sessão de design.** Completar a gestão de cartões e a navegação entre meses da fatura. Para validar a troca de tema no protótipo, começar por Início, menu lateral e Comprinhas. Ao concluir cada fluxo, conferir a navegação no Penpot e sincronizar a especificação correspondente.
 
 ## Iterações até a primeira versão
 
