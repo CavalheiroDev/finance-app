@@ -18,7 +18,8 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 
 ### Pendências de design
 
-- [ ] **Comprinhas.** Acrescentar filtros por pessoa e mês, detalhe da compra com o valor total e o cronograma de parcelas, edição e confirmação de exclusão.
+- [x] **Comprinhas.** Desenhar detalhe com total e cronograma de parcelas, edição e confirmação de exclusão. Conferidos no Penpot os links da lista e de Início, as voltas após salvar ou excluir e o cancelamento.
+- [ ] **Comprinhas.** Acrescentar filtros por pessoa e mês e detalhar os estados de pagamento único.
 - [ ] **Cartões e faturas.** Desenhar lista, detalhe, edição e arquivamento de cartões, fatura mensal, parcelas em aberto e confirmação de pagamento. Reutilizar o cadastro rápido do fluxo de Comprinhas.
 - [ ] **Renda.** Desenhar renda por pessoa e consolidada da Família, cadastro e edição de renda recorrente, seleção do holerite em PDF e revisão dos dados extraídos.
 - [ ] **Chat e categorias.** Desenhar entrada por texto e voz, revisão e edição de lançamentos sugeridos, alternativa manual e gestão de categorias com criação, edição, exclusão e mesclagem.
@@ -27,7 +28,7 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 - [ ] **Configurações e dados.** Desenhar desbloqueio local, status e preferências de sincronização, sincronização manual, resolução de conflitos, exportação CSV e JSON, modo demonstração, limpeza de dados e exclusão de conta.
 - [ ] **Aparência.** Desenhar o acesso pelo menu lateral e o seletor **Sistema**, **Claro** e **Escuro**. Aplicar o índigo aprovado a todas as telas e estados do tema escuro, incluindo campos, listas vazias, seletores, diálogos e confirmações.
 
-**Próxima sessão de design.** Começar pelo detalhe da comprinha e conectar os caminhos de edição e exclusão à lista. Para validar a troca de tema no protótipo, começar por Início, menu lateral e Comprinhas. Ao concluir cada fluxo, conferir a navegação no Penpot e sincronizar a especificação correspondente.
+**Próxima sessão de design.** Acrescentar os filtros de Comprinhas por pessoa e mês e avançar para Cartões e faturas. Para validar a troca de tema no protótipo, começar por Início, menu lateral e Comprinhas. Ao concluir cada fluxo, conferir a navegação no Penpot e sincronizar a especificação correspondente.
 
 ## Iterações até a primeira versão
 

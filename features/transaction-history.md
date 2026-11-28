@@ -7,6 +7,13 @@ O título visível da tela é **Comprinhas**. A tela lista compras e despesas. E
 - **Estado vazio.** Mostrar o título e a mensagem “Nenhuma comprinha por aqui.” no topo. Posicionar o botão **Ver família** mais abaixo, com um espaço maior após a mensagem.
 - **Com lançamentos.** Mostrar a lista abaixo do título, agrupada por data, com as compras mais recentes primeiro. Cada linha mostra descrição e categoria à esquerda, e valor com sinal à direita. Separar as linhas com divisores discretos. Posicionar **Ver família** depois da última transação, dentro da mesma área rolável. Conforme entram lançamentos, o botão desce com a lista e pode exigir rolagem para aparecer.
 
+### Detalhe, edição e exclusão
+
+- Tocar em uma comprinha na lista ou em **Últimas comprinhas** abre o detalhe com descrição, total, categoria, data, responsável e forma de pagamento. Para crédito parcelado, mostrar o cartão, cada parcela com seu mês de vencimento, destaque para a parcela do mês exibido e o total em aberto.
+- **Editar comprinha** abre o formulário preenchido. **Salvar alterações** volta à lista com a compra atualizada. **Cancelar** retorna ao detalhe.
+- **Excluir comprinha** abre uma confirmação. Se houver parcelas, informar que a exclusão abrange a compra inteira e suas parcelas. **Cancelar** fecha a confirmação e mantém o detalhe aberto. Ao confirmar, voltar à lista sem a compra.
+- No Penpot, o exemplo **Mercado** demonstra o detalhe parcelado, uma alteração de descrição e a exclusão. Os dados do protótipo são preenchidos para demonstrar os caminhos.
+
 ## Description
 Display chronological list of all recorded transactions with filtering and search capabilities.
 
