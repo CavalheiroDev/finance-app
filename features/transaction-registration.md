@@ -31,6 +31,8 @@ Process and save transactions to the database after parsing user messages or man
 
 **Salvar comprinha** valida os dados e grava a despesa e a operação pendente no Drift na mesma transação local. **Cancelar** volta à tela de origem. O protótipo mostra os estados de Pix, débito e crédito e demonstra a escolha e o cadastro de cartão com dados de exemplo. A referência usa quadros de 412 × 915 dp. No app, o conteúdo deve rolar e o campo em edição e a ação principal devem continuar acessíveis com o teclado aberto.
 
+No modo de apresentação do Penpot, **Cadastrar primeira comprinha** parte da lista vazia e **Cadastrar outra comprinha** parte da lista preenchida. Em ambos, é possível escolher Pix, débito ou crédito, selecionar ou cadastrar um cartão, escolher uma ou duas parcelas e voltar à lista pela confirmação. O protótipo usa valores preenchidos para demonstrar a navegação.
+
 O exemplo de crédito do desenho usa uma despesa de R$ 125,00 em 2 parcelas de R$ 62,50 sem juros. O cálculo segue as [regras de parcelamento do MVP](../specs/stage-1-mvp-spec.md#money-and-installment-rules).
 
 ## Transaction Data Structure
