@@ -85,21 +85,23 @@ See the [MVP transaction model](../specs/stage-1-mvp-spec.md#data-models). A cre
 ```
 
 #### Detection Logic
-```kotlin
-fun detectPaymentMethodAndCard(texto: String): Pair<String?, Integer?> {
-    // First check if it's credit card notification
-    val creditPattern = regex("cart\\.?\\s*card|visa|mastercard|nubank|amex", ignoreCase = true)
-    val isCredit = creditPattern.containsMatchIn(texto)
-    
-    if (isCredit) {
-        // Try to identify which card
-        val cardName = regex("visa|mastercard|nubank|amex", ignoreCase = true)
-            .matcher(texto)
-            .replace("")
-        return pair("credit", mapOf("visa" to 1, "mastercard" to 2, "nubank" to 3))
+```dart
+({String? paymentMethod, int? cardId}) detectPaymentMethodAndCard(String texto) {
+  // First check if it's credit card notification
+  final isCredit = RegExp('cart\\.?ão|visa|mastercard|nubank|amex', caseSensitive: false)
+      .hasMatch(texto);
+
+  if (isCredit) {
+    // Try to identify which card
+    const cardIds = {'visa': 1, 'mastercard': 2, 'nubank': 3};
+    for (final entry in cardIds.entries) {
+      if (RegExp(entry.key, caseSensitive: false).hasMatch(texto)) {
+        return (paymentMethod: 'credit', cardId: entry.value);
+      }
     }
-    
-    return pair("debit", null)
+  }
+
+  return (paymentMethod: 'debit', cardId: null);
 }
 ```
 
@@ -161,7 +163,7 @@ GET /cartoes/:id/relatorio?periodo=mes
 ## Privacy & Security
 - **Never store full card number** - only last 4 digits (optional)
 - **No CVV**, expiration dates stored
-- **Encrypted storage** in Android Keystore/SQLCipher
+- **Encrypted storage** via flutter_secure_storage (Android Keystore)
 - **Backend**: Only store masked data
 - **Option to hide card details** in app settings
 

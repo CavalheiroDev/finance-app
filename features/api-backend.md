@@ -1,6 +1,6 @@
 # API do backend
 
-Uma única API REST em Go com Gin atende os dois celulares. O SQLite roda no mesmo servidor, em um volume persistente. Room continua sendo o banco local de cada aparelho.
+Uma única API REST em Go com Gin atende os dois celulares. O SQLite roda no mesmo servidor, em um volume persistente. O Drift continua sendo o banco local de cada aparelho.
 
 ## Camadas da API
 
@@ -39,4 +39,4 @@ O **sqlc** gera métodos Go tipados em `infra/<modulo>/db/` a partir das consult
 - Verificar sessão e associação à Família em cada operação protegida.
 - Validar que valor, cartão, responsável e categoria sejam válidos para o lançamento. O valor da transação é positivo. O tipo indica entrada, saída ou transferência.
 - Retornar `401` para sessão inválida, `403` para operação sem autorização, `404` para recurso indisponível, `409` para versão desatualizada e `422` para dados inválidos. Aplicar limite de tentativas no login e nos convites.
-- Aceitar apenas os campos extraídos e confirmados nos lançamentos vindos de notificações. O processamento do texto original ocorre no Android.
+- Aceitar apenas os campos extraídos e confirmados nos lançamentos vindos de notificações. O processamento do texto original ocorre no app Flutter.

@@ -140,12 +140,33 @@ O MVP reúne todas as funcionalidades definidas para o app. Cada pessoa entra co
 ---
 
 ## Tecnologias Definidas
-- **Frontend**: Kotlin + Jetpack Compose (Android)
+- **Frontend**: Flutter (Dart) com Riverpod — Android only, sem publicação em lojas
 - **Backend**: Go (Gin + SQLite)
-- **Banco**: SQLite (backend) + Room (local Android)
-- **Autenticação**: Contas individuais e sessão por conta
-- **Sync**: Backend central entre dispositivos
+- **Banco**: SQLite (backend) + Drift (local no app)
+- **Autenticação**: Contas individuais e sessão por conta (token no flutter_secure_storage)
+- **Sync**: Backend central entre dispositivos, fila persistente no Drift e workmanager em segundo plano
+
+### Versões do app (conferidas no pub.dev em 28/11/2026)
+
+Pacote estável mais recente no momento da definição. Sempre resolva as versões com `flutter pub add` ao criar ou atualizar o projeto, para pegar o estável mais recente.
+
+| Papel | Pacote | Versão |
+| --- | --- | --- |
+| SDK | Flutter (Dart 3.14) | 3.50.1 stable |
+| Estado e injeção | flutter_riverpod | 3.5.0 |
+| Banco local | drift + drift_flutter | 2.35.4 / 0.3.1 |
+| SQLite nativo | sqlite3 | 3.9.2 |
+| HTTP | dio | 5.11.1 |
+| Navegação | go_router | 18.1.4 |
+| Background | workmanager | 0.10.10 |
+| Token seguro | flutter_secure_storage | 11.2.0 |
+| Gráficos | fl_chart | 1.3.2 |
+| Voz | speech_to_text | 7.5.0 |
+| Moeda e datas pt-BR | intl | 0.20.3 |
+| Lint / testes | flutter_lints / mocktail | 6.0.0 / 1.0.5 |
+
+Notificações do sistema: plugin próprio em Kotlin via platform channel (`NotificationListenerService`). O pacote `sqlite3_flutter_libs` está obsoleto e não faz parte do setup — o `sqlite3` 3.x embute o binário nativo.
 
 ## Contato/Próximas Decisões
-- Definir linguagem de preferência confirmada: Go backend + Kotlin Android ✓
+- Definir linguagem de preferência confirmada: Go backend + Flutter ✓ (anteriormente Kotlin Android; migrado em 28/11/2026)
 - Definir se usará notificações do sistema (opcional, depende de permissão do usuário)

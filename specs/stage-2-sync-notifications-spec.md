@@ -7,7 +7,7 @@ Define device synchronization and Android notification detection for the [first 
 
 ### 1. Device Sync
 
-Both accounts connect to the same Go API and share Family records. Each device writes first to Room and uses WorkManager to send its persistent queue to the SQLite-backed server. The app uses server cursors to receive changes and versions to detect conflicts. See the [sync feature](../features/device-sync.md) for the protocol and queue behavior.
+Both accounts connect to the same Go API and share Family records. Each device writes first to Drift and uses the workmanager package to send its persistent queue to the SQLite-backed server. The app uses server cursors to receive changes and versions to detect conflicts. See the [sync feature](../features/device-sync.md) for the protocol and queue behavior.
 
 ### 5. Android Notification Reading
 - [x] Service: `NotificationListenerService`
@@ -20,52 +20,51 @@ Both accounts connect to the same Go API and share Family records. Each device w
   - "Fat do cartão: R$ 300,00"
   - "Transferência de R$ 300,00 entre contas"
 
-### 6. Detection Logic (Kotlin)
-```kotlin
-class FinançasNotificationService : NotificationListenerService() {
-    override fun onNotificationPosted(sbn: StatusBarNotification?) {
-        val extras = sbn!.notification.extras
-        val titulo = extras.getString("android.title")
-        val texto = extras.getString("android.text")
-        val pacote = sbn.packageName
-        
-        val (paymentMethod, cardId) = detectPaymentAndCard(texto)
-        
-        if (paymentMethod != null) {
-            // Show prompt to user
-            FinançasAppContext.promptReceiver?.showTransactionPrompt(
-                amountCents = extractAmountCents(texto),
-                category = detectCategory(texto),
-                description = extractMerchant(texto),
-                paymentMethod = paymentMethod,
-                cardId = cardId,
-                source = "notification_$pacote"
-            )
-        }
+### 6. Detection Logic (Dart)
+
+The native service (a Kotlin plugin exposed to the app via platform channel) only forwards the title, text and package to Dart. The detection itself runs in Dart:
+
+```dart
+class FinancasNotificationService {
+  // Recebido do plugin nativo via platform channel.
+  void onNotificationPosted(String titulo, String texto, String pacote) {
+    final (paymentMethod, cardId) = detectPaymentAndCard(texto);
+
+    if (paymentMethod != null) {
+      // Show prompt to user
+      promptTransaction(
+        amountCents: extractAmountCents(texto),
+        category: detectCategory(texto),
+        description: extractMerchant(texto),
+        paymentMethod: paymentMethod,
+        cardId: cardId,
+        source: 'notification_$pacote',
+      );
     }
-    
-    private fun detectPaymentAndCard(texto: String): Triple<String?, Int?> {
-        val lower = texto.lowerCase()
-        
-        // Check if credit card
-        val isCredit = regex("visa|mastercard|nubank|cart\\.?card", ignoreCase = true)
-            .containsMatchIn(lower)
-        
-        var cardId: Int? = null
-        
-        if (isCredit) {
-            // Try to identify which card
-            if (regex("visa", ignoreCase = true).containsMatchIn(lower)) {
-                cardId = 1 // Visa ID
-            } else if (regex("mastercard", ignoreCase = true).containsMatchIn(lower)) {
-                cardId = 2 // Mastercard ID
-            } else if (regex("nubank", ignoreCase = true).containsMatchIn(lower)) {
-                cardId = 3 // Nubank ID
-            }
-        }
-        
-        if (isCredit) return triple("credit", cardId) else return triple("debit", null)
+  }
+
+  (String?, int?) detectPaymentAndCard(String texto) {
+    final lower = texto.toLowerCase();
+
+    // Check if credit card
+    final isCredit =
+        RegExp('visa|mastercard|nubank|cart\\.?ão').hasMatch(lower);
+
+    int? cardId;
+
+    if (isCredit) {
+      // Try to identify which card
+      if (RegExp('visa').hasMatch(lower)) {
+        cardId = 1; // Visa ID
+      } else if (RegExp('mastercard').hasMatch(lower)) {
+        cardId = 2; // Mastercard ID
+      } else if (RegExp('nubank').hasMatch(lower)) {
+        cardId = 3; // Nubank ID
+      }
     }
+
+    return (isCredit ? 'credit' : 'debit', cardId);
+  }
 }
 ```
 
@@ -116,7 +115,7 @@ Use record versions to detect concurrent edits and ask the member to resolve the
 
 ### 12. Persistence
 
-Keep record versions, operation results and the Family change log in SQLite. Keep the outbox and cursor in Room.
+Keep record versions, operation results and the Family change log in SQLite. Keep the outbox and cursor in Drift.
 
 ### 13. Acceptance Criteria
 - [ ] Both devices sync transactions after creating one on other
@@ -130,15 +129,15 @@ Keep record versions, operation results and the Family change log in SQLite. Kee
 
 ## Technical Requirements
 - **Backend**: Shared Go backend with two sync endpoints
-- **Frontend**: Same Kotlin/Compose + NotificationListenerService
+- **Frontend**: Flutter + NotificationListenerService via platform channel (native plugin in Kotlin)
 - **Database**: Persist Family change events and processed operations
-- **Android**: minSdk 21+, compatibility mode
+- **Android**: minSdk 21+ (Flutter default), compatibility mode
 - **Testing**: Test sync on 2 real devices (or emulators)
 
 ## Implementation Tasks
 1. Add sync endpoints to Go backend (/sync GET/POST)
 2. Create SQLite tables for the change log and processed operations
-3. Implement NotificationListenerService in Android
+3. Implement the notification-reading plugin: a Kotlin `NotificationListenerService` exposed to Flutter via platform channel
 4. Add permission request flow (first launch)
 5. Implement detection regex patterns
 6. Create user prompt UI (confirmation overlay)

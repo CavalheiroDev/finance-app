@@ -8,6 +8,9 @@ Read system notifications to detect finance-related purchases from bank/card app
 - User must enable permission in Android Settings → Notifications → App name
 
 ## Implementation
+
+O app é escrito em Flutter, mas o `NotificationListenerService` não possui API Dart: ele será implementado como um plugin próprio, com o serviço nativo em Kotlin (abaixo) exposto ao Flutter via platform channel. O serviço apenas encaminha título, texto e pacote da notificação; a detecção e o processamento rodam em Dart.
+
 ### AndroidService (`NotificationListenerService`)
 ```kotlin
 class FinançasNotificationService : NotificationListenerService() {
