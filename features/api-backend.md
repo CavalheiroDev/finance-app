@@ -4,18 +4,16 @@ Uma única API REST em Go com Gin atende os dois celulares. O SQLite roda no mes
 
 ## Camadas da API
 
-Os endpoints seguem o fluxo **router → controller → service → repository**. Os services definem as interfaces de persistência que consomem. A infraestrutura implementa essas interfaces, e o Fx conecta os construtores Go.
+As pastas na raiz da API representam as camadas. Dentro de cada camada, os arquivos são agrupados por módulo. Os endpoints seguem o fluxo **router → controller → service → repository**, com injeção de dependências via Fx.
 
-- **Router** (`api/internal/httpapi/router.go`) centraliza o registro dos endpoints. Cada domínio mantém suas rotas em um arquivo `*_routes.go`, que associa métodos e caminhos às funções do controller.
-- **Controller** (`api/internal/httpapi/*_controller.go`) interpreta a requisição e converte o resultado do service em resposta HTTP.
-- **Service** (`api/internal/service`) coordena os casos de uso e decide quais operações precisam ocorrer juntas. Depende do domínio quando o caso de uso exige regras de negócio.
-- **Domain** (`api/internal/domain`) receberá as entidades e regras de negócio na entrega de Contas e Família. Essas regras usam tipos Go e ficam independentes de HTTP e SQLite.
-- **Infra** (`api/internal/infra`) contém os adaptadores concretos. `infra/sqlite` implementa os repositórios e mantém a conexão, as migrações e as consultas.
-- **Injeção de dependências** (`api/internal/di/app.go`) reúne os providers do Fx e os hooks de ciclo de vida. Aplica as migrações antes de iniciar o servidor HTTP. No encerramento, encerra o servidor antes de fechar o banco. O `cmd/api` chama `di.NewApp().Run()`.
+- `api/transport/router.go` registra as rotas. Cada módulo mantém `routes.go`, um controller por caso de uso e os tipos HTTP em `dto.go` quando necessários.
+- `api/application/<modulo>/` mantém um service por caso de uso e as interfaces de persistência usadas pelos services. `api/domain/<modulo>/` mantém as entidades e regras de negócio.
+- `api/infra/<modulo>/` mantém os repositórios e as consultas do módulo. `api/infra/sqlite/` concentra a conexão e as migrações compartilhadas.
+- `api/di/app.go` conecta as dependências. O Fx aplica as migrações antes de iniciar o HTTP e encerra o servidor antes de fechar o banco.
 
-O `GET /health` verifica a infraestrutura e serve de referência para os arquivos de rotas e controller. Crie pacotes e interfaces conforme forem necessários aos casos de uso.
+O `GET /health` é a primeira referência dessa estrutura. Todas as novas funcionalidades da API devem seguir as [regras de arquitetura](../api/AGENTS.md). Qualquer mudança no desenho exige aprovação explícita antes da implementação.
 
-As consultas ficam em arquivos `.sql` em `api/internal/infra/sqlite/queries`, agrupadas por assunto. O **sqlc** lê esses arquivos e o schema versionado e gera métodos Go tipados. Use `sqlc.arg(nome)` para nomear parâmetros quando o significado ou a ordem não forem evidentes. Os valores são vinculados pelo driver do SQLite. Faça alterações no SQL de origem e versione os arquivos gerados junto com ele. Consulte as [instruções de geração](../api/README.md#consultas-sql).
+O **sqlc** gera métodos Go tipados em `infra/<modulo>/db/` a partir das consultas `.sql` e do schema versionado. Use `sqlc.arg(nome)` para nomear parâmetros quando o significado ou a ordem não forem evidentes. Os valores são vinculados pelo driver do SQLite. Consulte as [instruções de geração](../api/README.md#consultas-sql).
 
 ## Persistência
 

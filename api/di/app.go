@@ -11,9 +11,11 @@ import (
 	"os"
 	"time"
 
-	"github.com/CavalheiroDev/finance-app/api/internal/httpapi"
-	"github.com/CavalheiroDev/finance-app/api/internal/infra/sqlite"
-	"github.com/CavalheiroDev/finance-app/api/internal/service"
+	healthapp "github.com/CavalheiroDev/finance-app/api/application/health"
+	healthinfra "github.com/CavalheiroDev/finance-app/api/infra/health"
+	"github.com/CavalheiroDev/finance-app/api/infra/sqlite"
+	"github.com/CavalheiroDev/finance-app/api/transport"
+	healthhttp "github.com/CavalheiroDev/finance-app/api/transport/health"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/fx"
 )
@@ -28,10 +30,10 @@ var apiModule = fx.Options(
 	fx.StopTimeout(5*time.Second),
 	fx.Provide(
 		openDatabase,
-		fx.Annotate(sqlite.NewHealthRepository, fx.As(new(service.HealthRepository))),
-		service.NewHealth,
-		httpapi.NewHealthController,
-		httpapi.NewRouter,
+		fx.Annotate(healthinfra.NewHealthRepository, fx.As(new(healthapp.HealthRepository))),
+		healthapp.NewCheckHealthService,
+		healthhttp.NewCheckHealthController,
+		transport.NewRouter,
 	),
 	fx.Invoke(registerHTTPServer),
 )

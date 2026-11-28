@@ -33,11 +33,11 @@ O endpoint responde com HTTP 200 e `{"status":"ok"}` enquanto o banco estiver ac
 | `FINANCE_HTTP_ADDR` | `127.0.0.1:8080` | Endereço de escuta |
 | `FINANCE_DB_PATH` | `data/finance.sqlite3` | Caminho do arquivo SQLite, relativo ao diretório de execução |
 
-Na inicialização, a API aplica os arquivos SQL em ordem pelo prefixo numérico e registra cada versão no SQLite. Para adicionar uma migração, crie o próximo arquivo em [migrations](internal/infra/sqlite/migrations/).
+Na inicialização, a API aplica os arquivos SQL em ordem pelo prefixo numérico e registra cada versão no SQLite. Para adicionar uma migração, crie o próximo arquivo em [migrations](infra/sqlite/migrations/).
 
 ## Consultas SQL
 
-Os endpoints seguem **router → controller → service → repository**. O [router central](internal/httpapi/router.go) registra as rotas de cada domínio, e o [Fx](internal/di/app.go) instancia as dependências e gerencia a inicialização e o encerramento. Escreva as consultas em [arquivos SQL](internal/infra/sqlite/queries/) e passe os parâmetros pelos métodos tipados gerados pelo sqlc. As [regras da API](../features/api-backend.md#camadas-da-api) descrevem as responsabilidades de cada camada.
+O [router central](transport/router.go) registra as rotas de cada módulo, e o [Fx](di/app.go) gerencia as dependências e o ciclo de vida. Escreva as consultas em arquivos SQL na infraestrutura do módulo, como [infra/health/queries.sql](infra/health/queries.sql), e passe os parâmetros pelos métodos tipados gerados pelo sqlc. Todas as features da API seguem as [regras de arquitetura](AGENTS.md).
 
 Para regenerar o código após editar o SQL ou o schema, execute na pasta `api`:
 
@@ -46,4 +46,4 @@ go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1 generate
 go test ./...
 ```
 
-Inclua o SQL e a saída gerada em `internal/infra/sqlite/sqlitequeries` na mesma mudança. O build da API usa esses arquivos Go e pode rodar sem o gerador instalado.
+Inclua o SQL e a saída gerada em `infra/<modulo>/db/` na mesma mudança. O build da API usa esses arquivos Go e pode rodar sem o gerador instalado.

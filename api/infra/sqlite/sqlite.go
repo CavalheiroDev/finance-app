@@ -10,7 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/CavalheiroDev/finance-app/api/internal/infra/sqlite/sqlitequeries"
+	migrationdb "github.com/CavalheiroDev/finance-app/api/infra/sqlite/db"
 	_ "github.com/mattn/go-sqlite3"
 )
 
@@ -57,7 +57,7 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 	if _, err := tx.ExecContext(ctx, bootstrap); err != nil {
 		return err
 	}
-	queries := sqlitequeries.New(tx)
+	queries := migrationdb.New(tx)
 
 	for _, entry := range entries {
 		version := entry.Name()

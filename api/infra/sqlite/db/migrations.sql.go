@@ -3,7 +3,7 @@
 //   sqlc v1.31.1
 // source: migrations.sql
 
-package sqlitequeries
+package db
 
 import (
 	"context"
