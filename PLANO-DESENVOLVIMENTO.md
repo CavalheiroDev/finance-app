@@ -25,7 +25,7 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 - [x] **Comprinhas parceladas.** Edição limitada a descrição e categoria quando já houver parcela paga, desenhada no detalhe do exemplo em 12 parcelas. A tela de edição resume o pagamento apenas para leitura, o cronograma aparece cortado indicando a rolagem com o botão sempre visível, e salvar demonstra a descrição corrigida com a confirmação **Alterações salvas** no detalhe. Estrutura, posições e interações conferidas pelo MCP no Penpot. A prévia exportada foi conferida após reconstruir os rótulos e o quadro único de pagamento.
 - [ ] **Ajustar parcelas em aberto.** Desenhar a renegociação do saldo restante como fluxo separado, preservando parcelas e faturas já pagas. A regra está na especificação de Comprinhas.
 - [x] **Gestão de cartões.** Cadastro pela lista, edição, confirmação de arquivamento e estado sem cartões desenhados no Penpot. Tocar em um cartão abre os dados; **Ver fatura** fica dentro de cada cartão e abre a fatura correspondente.
-- [ ] **Faturas.** Desenhar a consulta a outros meses e o acesso a faturas de cartões arquivados.
+- [x] **Faturas.** Consulta a outubro, novembro e dezembro de 2026 e acesso às faturas de cartões arquivados no Penpot. O protótipo demonstra meses sem lançamentos e a lista de arquivados vazia ou preenchida.
 - [ ] **Renda.** Desenhar renda por pessoa e consolidada da Família, cadastro e edição de renda recorrente, seleção do holerite em PDF e revisão dos dados extraídos.
 - [ ] **Chat e categorias.** Desenhar entrada por texto e voz, revisão e edição de lançamentos sugeridos, alternativa manual e gestão de categorias com criação, edição, exclusão e mesclagem.
 - [ ] **Notificações bancárias.** Desenhar pedido de permissão, escolha dos apps monitorados e revisão da compra detectada com ações para confirmar, editar ou ignorar.
@@ -33,7 +33,7 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 - [ ] **Configurações e dados.** Desenhar desbloqueio local, status e preferências de sincronização, sincronização manual, resolução de conflitos, exportação CSV e JSON, modo demonstração, limpeza de dados e exclusão de conta.
 - [ ] **Aparência.** Desenhar o acesso pelo menu lateral e o seletor **Sistema**, **Claro** e **Escuro**. Aplicar o índigo aprovado a todas as telas e estados do tema escuro, incluindo campos, listas vazias, seletores, diálogos e confirmações.
 
-**Próxima sessão de design.** Completar a navegação entre meses da fatura e o acesso às faturas de cartões arquivados. Para validar a troca de tema no protótipo, começar por Início, menu lateral e Comprinhas. Ao concluir cada fluxo, conferir a navegação no Penpot e sincronizar a especificação correspondente.
+**Próxima sessão de design.** Desenhar o fluxo separado de ajuste de parcelas em aberto. Para validar a troca de tema no protótipo, começar por Início, menu lateral e Comprinhas. Ao concluir cada fluxo, conferir a navegação no Penpot e sincronizar a especificação correspondente.
 
 ## Iterações até a primeira versão
 
