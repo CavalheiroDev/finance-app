@@ -54,7 +54,7 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 
 ### 3. Primeiro lançamento offline
 
-- **Design da navegação.** [Início e menu lateral](features/visao-geral.md#início-e-navegação) conectados ao fluxo de Comprinhas no Penpot. O cabeçalho foi padronizado em Início, Família e Comprinhas, com o título ao lado do ícone de menu à esquerda. O mesmo ícone fecha o painel.
+- **Design da navegação.** [Início e menu lateral](features/visao-geral.md#início-e-navegação) conectados ao fluxo de Comprinhas no Penpot. O cabeçalho foi padronizado em Início, Família e Comprinhas, com o título ao lado do ícone de menu à esquerda. O mesmo ícone fecha o painel. O atalho **Faturas**, ao lado de **Cartões**, abre a lista de cartões.
 
 - **Design.** [Comprinhas](features/transaction-registration.md#telas-de-comprinhas) atualizado no Penpot. Os links do protótipo foram conferidos da lista até a confirmação e o retorno. O próximo passo é implementar o formulário com pagamento na própria tela, atribuição à conta autenticada e confirmação local no Flutter. O protótipo mostra cartão e parcelas apenas no crédito, com atalho para cadastrar um cartão. Conferidos os caminhos de Pix, débito, crédito à vista e parcelado, incluindo cadastro de cartão e retorno à lista. O arquivo do Penpot foi reorganizado com o fluxo principal em uma linha, seletores e variações abaixo. Os quadros substituídos e sem referências foram removidos. A confirmação mostra o total e o resumo do parcelamento, e as listagens mostram o valor e o número da parcela do mês. O Penpot demonstra a primeira parcela e o pagamento único. Conferidos os links após a reorganização e a ausência de sobreposição entre os quadros.
 
