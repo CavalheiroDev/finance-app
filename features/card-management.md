@@ -59,6 +59,13 @@ O seletor de cartões em [Nova comprinha](transaction-registration.md#telas-de-c
 - **Registrar pagamento** abre uma confirmação com a competência e o valor. Confirmar marca a fatura como paga e dá baixa nas parcelas desse ciclo conforme as regras do MVP, sem duplicar a despesa. A projeção do mês seguinte continua disponível.
 - No Penpot, o cartão de exemplo usa a fatura de 11/2026, com **Mercado · Parcela 1 de 2**, no valor de R$ 62,50. Um segundo exemplo, **Cartão pessoal**, mostra **Notebook · Parcela 7 de 12**, no valor de R$ 100,00. O detalhe lista os 12 vencimentos em MM/AAAA, distingue parcelas pagas, do mês e a vencer, e exibe quantidade paga e saldo em aberto. Ao baixar a fatura de novembro, o exemplo passa de seis para sete parcelas pagas e de R$ 600,00 para R$ 500,00 em aberto. Quando há parcelas pagas, o detalhe oferece **Editar comprinha** para corrigir a descrição ou a categoria, com os dados de pagamento bloqueados. A edição abre com a descrição e a categoria preenchidas e um bloco de pagamento apenas para leitura, resumindo cartão, valor, parcelas e saldo em aberto. **Salvar alterações** volta ao detalhe com os dados corrigidos — o exemplo de **Notebook** passa a **Notebook para estudos** —, e **Cancelar** ou **‹ Detalhe** descarta as mudanças. No protótipo, o cronograma aparece cortado no meio de uma parcela para indicar a rolagem; na implementação, a lista rola na região central da tela com o botão sempre visível. O cadastro rápido segue disponível no fluxo de Comprinhas.
 
+### Gestão de cartões
+
+- Na lista de cartões ativos, **+ Adicionar cartão** abre o formulário. Informar nome e titular, com final, limite, dia de fechamento e vencimento opcionais. Ao salvar, voltar à lista com o cartão cadastrado. **Cancelar** volta à lista.
+- Em **Dados do cartão**, **Editar cartão** abre o formulário preenchido. Salvar volta à lista com os dados atualizados. Cancelar volta aos dados do cartão. Alterações nas datas de fechamento e vencimento preservam o cronograma das compras anteriores.
+- **Arquivar cartão** pede confirmação. O cartão sai da lista de ativos e da seleção para novas compras. Compras, parcelas e faturas anteriores permanecem disponíveis. Ao arquivar o último cartão, mostrar **Nenhum cartão cadastrado** e o botão **+ Adicionar cartão**.
+- O protótipo demonstra o cadastro de um terceiro cartão, a edição do nome do Cartão da família e o arquivamento dos dois cartões do cenário inicial. O cadastro rápido em Comprinhas e o formulário completo da lista são pontos de entrada para o mesmo cadastro no app.
+
 ## Transaction Registration with Card Support
 
 ### Updated Transaction Flow
