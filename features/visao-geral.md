@@ -127,21 +127,26 @@
 - Identificação do cartão no lançamento, compras à vista ou parceladas, juros e valor em aberto.
 - Gastos por cartão e consulta à fatura mensal.
 
+## Início e navegação
+
+- Após entrar ou aceitar um convite, abrir **Início**. Mostrar o nome da pessoa autenticada e o ícone de perfil no canto superior direito. O cabeçalho mostra o ícone de menu no canto superior esquerdo, com o título **Início** ao lado.
+- Na seção **Famílias**, mostrar o nome cadastrado da família atual, como **Casa**, em 26 sp, negrito e alinhado à esquerda. A ação **Ver família** abre seus detalhes. O título da seção dá o contexto para o nome.
+- Mostrar até três **Últimas comprinhas** sobre uma superfície com fundo próprio, da mais recente para a mais antiga, com descrição, forma de pagamento e valor. Identificar o cartão usado nas compras no crédito. A seta à direita indica que tocar na linha abre o detalhe da comprinha. Para compras parceladas, mostrar o valor da parcela do mês e sua posição no parcelamento, como **Parcela 1 de 2**. Quando estiver vazia, mostrar o estado vazio. **Ver comprinhas** abre a lista completa de compras e despesas.
+- O menu lateral está disponível em **Início**, **Família** e **Comprinhas**. Oferece acesso a essas telas, a **Cartões**, **Faturas**, **Chat** e **+ Nova comprinha**. **Cartões** e **Faturas** abrem a lista de cartões, onde é possível escolher qual fatura consultar. Em todas essas telas, o nome da tela fica ao lado do ícone, no mesmo cabeçalho. Com o painel aberto, o ícone continua no mesmo lugar, em destaque, com o rótulo **Fechar menu** ao lado. Tocar no ícone ou no rótulo retorna à tela de origem.
+
 ## Escopo da primeira versão (MVP)
 
 [Plano de desenvolvimento e ponto de retomada](../PLANO-DESENVOLVIMENTO.md)
 
-O MVP reúne todas as funcionalidades definidas para o app. Cada pessoa entra com sua conta e pode alternar entre sua visão, a do outro membro e o total da Família. Valores são armazenados e sincronizados em centavos. As três specs abaixo descrevem a mesma versão de lançamento.
+A primeira versão inclui contas individuais na mesma Família, Início e menu, Comprinhas com categorias padrão, cartões, parcelas e faturas, além do **Chat** por texto e voz para lançar compras. Valores são armazenados em centavos. Gravação offline e sincronização entre os dois aparelhos continuam no MVP.
 
-- [Chat, transações e renda](../specs/stage-1-mvp-spec.md) inclui entrada por texto e voz, histórico, categorias, renda manual, importação de holerite em PDF e parcelas.
-- [Sincronização e notificações](../specs/stage-2-sync-notifications-spec.md) inclui uso offline, troca de dados entre os celulares e sugestões de lançamento a partir de notificações.
-- [Relatórios e cartões](../specs/stage-3-reports-cards-spec.md) inclui painel, gráficos, cartões, fatura mensal e exportação de dados.
+A **fase 2** reúne gestão de categorias, ajuste de parcelas em aberto, renda e holerite, notificações bancárias, painel e relatórios, configurações avançadas, gestão de dados e tema escuro. As specs por área detalham os comportamentos, e o plano indica em qual fase cada item entra.
 
 ---
 
 ## Temas do app
 
-O modo claro usa **verde pinho** e o modo escuro usa **índigo**.
+O modo claro usa **verde pinho** e o modo escuro usa **índigo**. No menu lateral, **Aparência** oferece **Sistema**, **Claro** e **Escuro**. A escolha se aplica imediatamente e é preservada ao reabrir o app. **Sistema** acompanha o tema do Android. As telas e estados pendentes estão no [plano de design do MVP](../PLANO-DESENVOLVIMENTO.md#telas-do-mvp-no-penpot).
 
 | Papel | Claro | Escuro |
 | --- | --- | --- |

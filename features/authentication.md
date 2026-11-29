@@ -20,12 +20,15 @@ A referência de desenho usa 412 × 915 dp. Cada tela tem um título próprio. O
 | Sua família | **Criar uma família** e **Entrar com convite**. | Centralizar o título e as ações como um bloco. |
 | Criar família | Nome da família, **Criar família** e **Voltar**. A confirmação conclui o cadastro e cria a Família. | Centralizar verticalmente o bloco completo quando houver espaço. |
 | Entrar com convite | Código, **Entrar na família** e **Voltar**. A confirmação conclui o cadastro e vincula a conta à Família e abre Início. | Centralizar verticalmente o bloco completo quando houver espaço. |
-| Família | Nome, membros, convite quando disponível e **Abrir comprinhas**. Mostrar que o convite é de uso único e vale por 24 horas. | Deixar os dados no topo e a ação de navegação no rodapé, acima da área segura. |
+| Família | Nome no cabeçalho, código do convite quando disponível, lista de membros e **Abrir comprinhas**. Mostrar que o convite é de uso único e vale por 24 horas. | Exibir o convite acima da lista de membros e a ação de navegação no rodapé, acima da área segura. |
 
 ## Identidade e permissões
 
+- Na lista de membros, mostrar o nome e identificar a conta autenticada com **Você**. Mostrar **Remover** ao lado de outros membros quando a conta autenticada tiver permissão para removê-los.
+- **Remover** abre uma confirmação com o nome da pessoa e informa que ela perderá o acesso à Família. Após confirmar, atualizar a lista na própria tela. **Cancelar** fecha a confirmação. A autorização deve ser validada pela API.
+
 - No MVP, cada conta participa de uma Família. Os dois membros podem consultar as finanças individuais e o total da Família.
-- Cada transação tem uma pessoa responsável e uma autoria. O app sugere quem está usando o celular como responsável, que pode escolher o outro membro ao lançar uma compra. A API identifica o autor pela sessão.
+- Cada transação tem uma pessoa responsável e uma autoria. Em Comprinhas, a conta autenticada é a autora e responsável pela compra, tanto no cadastro manual quanto no Chat. A API identifica a conta pela sessão.
 - Cada pessoa mantém o próprio salário. As duas rendas são visíveis na Família e entram no total compartilhado. O salário só pode ser alterado pela própria pessoa.
 - O cartão fica na Família e pode ter um titular identificado. Associar uma compra a um cartão preserva a pessoa responsável pela compra.
 - A API verifica a associação à Família em todas as operações, inclusive sincronização e relatórios. Referências a pessoas, categorias e cartões devem pertencer à mesma Família.

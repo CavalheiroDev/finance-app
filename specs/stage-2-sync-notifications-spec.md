@@ -1,5 +1,7 @@
 # MVP Specification: Sync & Notifications
 
+> **Escopo da entrega.** A sincronização básica entre aparelhos pertence ao MVP. Notificações bancárias, preferências avançadas e a tela de revisão de conflitos ficam na fase 2. Consulte o [plano de desenvolvimento](../PLANO-DESENVOLVIMENTO.md).
+
 ## Objective
 Define device synchronization and Android notification detection for the [first release](stage-1-mvp-spec.md).
 
