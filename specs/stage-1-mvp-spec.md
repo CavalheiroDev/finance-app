@@ -1,7 +1,9 @@
 # MVP Specification: Chat, Transactions & Income
 
+> **Escopo da entrega.** O MVP inclui chat, Comprinhas, categorias padrão e parcelamento. Renda e holerite, categorias personalizadas e renegociação passam para a fase 2. Consulte o [plano de desenvolvimento](../PLANO-DESENVOLVIMENTO.md).
+
 ## Objective
-Deliver the first private Android release for the couple. The MVP includes all three companion specifications and the features listed in the [feature overview](../features/visao-geral.md).
+Deliver the first private Android release for the couple. The [feature overview](../features/visao-geral.md#escopo-da-primeira-versão-mvp) and development plan define the first-release scope.
 
 - This document covers chat, transactions, income and installments.
 - [Sync & Notifications](stage-2-sync-notifications-spec.md) covers the shared data between devices and notification-based suggestions.

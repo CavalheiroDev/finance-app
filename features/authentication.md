@@ -28,7 +28,7 @@ A referência de desenho usa 412 × 915 dp. Cada tela tem um título próprio. O
 - **Remover** abre uma confirmação com o nome da pessoa e informa que ela perderá o acesso à Família. Após confirmar, atualizar a lista na própria tela. **Cancelar** fecha a confirmação. A autorização deve ser validada pela API.
 
 - No MVP, cada conta participa de uma Família. Os dois membros podem consultar as finanças individuais e o total da Família.
-- Cada transação tem uma pessoa responsável e uma autoria. O app sugere quem está usando o celular como responsável, que pode escolher o outro membro ao lançar uma compra. A API identifica o autor pela sessão.
+- Cada transação tem uma pessoa responsável e uma autoria. Em Comprinhas, a conta autenticada é a autora e responsável pela compra, tanto no cadastro manual quanto no Chat. A API identifica a conta pela sessão.
 - Cada pessoa mantém o próprio salário. As duas rendas são visíveis na Família e entram no total compartilhado. O salário só pode ser alterado pela própria pessoa.
 - O cartão fica na Família e pode ter um titular identificado. Associar uma compra a um cartão preserva a pessoa responsável pela compra.
 - A API verifica a associação à Família em todas as operações, inclusive sincronização e relatórios. Referências a pessoas, categorias e cartões devem pertencer à mesma Família.

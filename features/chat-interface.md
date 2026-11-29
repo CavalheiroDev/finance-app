@@ -28,3 +28,10 @@ The main user interface is a chat-based conversation where users can simply type
 - Voice input microphone button prominent
 - Dark mode friendly colors
 - Accessible text size
+
+## Protótipo do MVP
+
+- **Chat** no menu lateral abre a conversa, com entrada por texto, **Gravar áudio** e atalho para **+ Nova comprinha manual**.
+- Texto e voz chegam ao mesmo rascunho, com valor, descrição, categoria padrão, data e forma de pagamento. Perguntar pelos dados obrigatórios que faltarem. Exigir confirmação antes de salvar e permitir editar ou cancelar a sugestão. A conta autenticada é a responsável pela compra.
+- Após confirmar, gravar localmente, mostrar o estado real da sincronização e oferecer **Abrir comprinhas** ou **Nova mensagem**. A lista exibe a compra salva.
+- No Penpot, texto e voz usam o exemplo **Gastei R$ 50 no mercado no Pix**. A gravação e a edição são demonstradas com dados estáticos. O tratamento de dados incompletos, falhas e permissões de microfone fica especificado para a implementação.

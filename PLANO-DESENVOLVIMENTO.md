@@ -1,6 +1,6 @@
 # Plano de desenvolvimento do app de finanças
 
-O objetivo é instalar e usar a primeira versão do app nos dois celulares. As iterações abaixo organizam o trabalho dentro de um único MVP. A mesma iteração pode ocupar mais de uma sessão, conforme o tamanho das tarefas e o que for possível verificar.
+O objetivo é instalar e usar a primeira versão do app nos dois celulares. As iterações abaixo organizam o MVP e deixam as ampliações para a fase 2. A mesma iteração pode ocupar mais de uma sessão, conforme o tamanho das tarefas e o que for possível verificar.
 
 O escopo está na [visão geral das funcionalidades](features/visao-geral.md) e nas specs de [transações e renda](specs/stage-1-mvp-spec.md), [sincronização e notificações](specs/stage-2-sync-notifications-spec.md) e [relatórios e cartões](specs/stage-3-reports-cards-spec.md).
 
@@ -23,17 +23,21 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 - [x] **Comprinhas.** Validar o fluxo principal em tema claro. Mercado cobre edição e exclusão, e Farmácia e Padaria ilustram o detalhe de pagamentos únicos.
 - [x] **Cartões e faturas.** Desenhar a lista, os dados do cartão, a fatura mensal e o pagamento. O protótipo conecta a parcela ao detalhe da comprinha e demonstra a fatura paga. O exemplo do Cartão pessoal inclui 12 parcelas, cronograma completo e atualização de seis para sete parcelas pagas.
 - [x] **Comprinhas parceladas.** Edição limitada a descrição e categoria quando já houver parcela paga, desenhada no detalhe do exemplo em 12 parcelas. A tela de edição resume o pagamento apenas para leitura, o cronograma aparece cortado indicando a rolagem com o botão sempre visível, e salvar demonstra a descrição corrigida com a confirmação **Alterações salvas** no detalhe. Estrutura, posições e interações conferidas pelo MCP no Penpot. A prévia exportada foi conferida após reconstruir os rótulos e o quadro único de pagamento.
-- [ ] **Ajustar parcelas em aberto.** Desenhar a renegociação do saldo restante como fluxo separado, preservando parcelas e faturas já pagas. A regra está na especificação de Comprinhas.
 - [x] **Gestão de cartões.** Cadastro pela lista, edição, confirmação de arquivamento e estado sem cartões desenhados no Penpot. Tocar em um cartão abre os dados; **Faturas** fica dentro de cada cartão e abre a fatura correspondente.
 - [x] **Faturas.** Consulta a outubro, novembro e dezembro de 2026 e acesso às faturas de cartões arquivados no Penpot. O cabeçalho mostra o mês e o ano selecionados. Um único gráfico de barras com linha de base comum mostra o total por mês e permite demonstrar a troca por toque. A rolagem horizontal fica especificada para o Flutter. O protótipo demonstra meses sem lançamentos e a lista de arquivados vazia ou preenchida.
+- [x] **Chat.** Protótipo com entrada por texto e demonstração de voz, revisão, edição da sugestão, confirmação e retorno a Comprinhas. A entrada manual continua acessível.
+
+**Próxima sessão.** Validar o protótipo do MVP e retomar a implementação de Contas e Família.
+
+### Design da fase 2
+
+- [ ] **Ajustar parcelas em aberto.** Desenhar a renegociação do saldo restante como fluxo separado, preservando parcelas e faturas já pagas. A regra está na especificação de Comprinhas.
 - [ ] **Renda.** Desenhar renda por pessoa e consolidada da Família, cadastro e edição de renda recorrente, seleção do holerite em PDF e revisão dos dados extraídos.
-- [ ] **Chat e categorias.** Desenhar entrada por texto e voz, revisão e edição de lançamentos sugeridos, alternativa manual e gestão de categorias com criação, edição, exclusão e mesclagem.
 - [ ] **Notificações bancárias.** Desenhar pedido de permissão, escolha dos apps monitorados e revisão da compra detectada com ações para confirmar, editar ou ignorar.
 - [ ] **Painel e relatórios.** Desenhar resumo mensal de entradas, saídas e saldo, gastos por categoria e cartão, tendências e projeções, com filtros por pessoa e período.
 - [ ] **Configurações e dados.** Desenhar desbloqueio local, status e preferências de sincronização, sincronização manual, resolução de conflitos, exportação CSV e JSON, modo demonstração, limpeza de dados e exclusão de conta.
 - [ ] **Aparência.** Desenhar o acesso pelo menu lateral e o seletor **Sistema**, **Claro** e **Escuro**. Aplicar o índigo aprovado a todas as telas e estados do tema escuro, incluindo campos, listas vazias, seletores, diálogos e confirmações.
-
-**Próxima sessão de design.** Desenhar o fluxo separado de ajuste de parcelas em aberto. Para validar a troca de tema no protótipo, começar por Início, menu lateral e Comprinhas. Ao concluir cada fluxo, conferir a navegação no Penpot e sincronizar a especificação correspondente.
+- [ ] **Categorias personalizadas.** Criar, editar, excluir e mesclar categorias.
 
 ## Iterações até a primeira versão
 
@@ -48,7 +52,7 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 
 - **Design da Família.** O convite aparece acima da lista. O protótipo demonstra a remoção de outro membro com confirmação e retorno à lista atualizada.
 
-- [ ] Implementar cadastro, login, criação de Família, convite de uso único, restauração da sessão e desbloqueio local.
+- [ ] Implementar cadastro, login, criação de Família, convite de uso único, e restauração da sessão.
 - [ ] Exibir os membros da Família e aplicar a verificação de acesso no backend.
 - **Validar.** Duas contas distintas entram na mesma Família e um convite usado não pode ser reutilizado. Uma conta fora da Família não consegue ler seus dados.
 
@@ -60,44 +64,48 @@ Em tema claro, já estão desenhados o acesso e cadastro de conta, a criação e
 
 - [ ] Implementar a gravação local da transação e da operação pendente na mesma transação do Drift. Usar UUIDs, centavos e campos distintos para autor e responsável.
 - [ ] Entregar cadastro manual, categorias padrão, histórico, edição e exclusão, com filtros por pessoa e período.
-- **Validar.** Em modo avião, registrar uma despesa atribuída ao outro membro, fechar e reabrir o app e conferir os dados no histórico.
+- **Validar.** Em modo avião, registrar uma despesa atribuída à conta autenticada, fechar e reabrir o app e conferir os dados no histórico.
 
 ### 4. Sincronização entre os dois aparelhos
 
-- [ ] Entregar envio da fila e leitura paginada por cursor, reenvio idempotente, exclusões, revisão de conflitos e indicação de status. Integrar o pacote workmanager, sincronização manual e preferência de Wi-Fi.
-- [ ] Sincronizar primeiro transações e ampliar o mesmo fluxo para categorias, rendas e cartões à medida que forem implementados.
-- **Validar.** Um lançamento viaja de um aparelho ao outro. Reenviar a operação não duplica o gasto. Uma exclusão se propaga e duas edições offline concorrentes podem ser revisadas.
+- [ ] Entregar envio da fila e leitura paginada por cursor, reenvio idempotente, exclusões e indicação de status. Integrar o pacote workmanager. A revisão de conflitos, a sincronização manual e a preferência de Wi-Fi ficam na fase 2.
+- [ ] Sincronizar primeiro transações e ampliar o mesmo fluxo para cartões e faturas conforme forem implementados.
+- **Validar.** Um lançamento viaja de um aparelho ao outro. Reenviar a operação não duplica o gasto. Uma exclusão se propaga e duas edições offline concorrentes têm resultado consistente entre os aparelhos.
 
-### 5. Chat e categorias
+### 5. Chat
 
 - [ ] Converter frases em rascunhos com valor, data, categoria e forma de pagamento quando reconhecidos. Oferecer confirmação, edição, sugestões e alternativa manual.
-- [ ] Integrar entrada por voz ao mesmo fluxo. Completar criação, edição, exclusão e mesclagem de categorias personalizadas.
+- [ ] Integrar entrada por voz ao mesmo fluxo. Usar as categorias padrão no MVP.
 - **Validar.** Texto e voz chegam à mesma confirmação. Uma frase incompleta pode ser corrigida e a confirmação gera um único lançamento. Validar a entrada por voz no Android e documentar quando a opção estiver indisponível.
 
-### 6. Renda, cartões e parcelas
+### 6. Cartões e parcelas
 
-- [ ] Implementar renda por membro com periodicidade, visão consolidada, edição e importação local de holerite em PDF com confirmação.
 - [ ] Entregar cadastro e arquivamento de cartões, titular, limite, fechamento e vencimento. Integrar a escolha e o cadastro de cartão ao lançamento manual e manter o tratamento de juros conforme as regras do chat e do parcelamento.
 - [ ] Calcular o cronograma de parcelas, fatura do mês, saldo em aberto e baixa da fatura sem duplicar a despesa.
-- **Validar.** Cada membro pode editar a própria renda e consultar o total. Um PDF suportado sugere um valor antes de salvar. Testar compras à vista e parceladas, com e sem juros, incluindo virada da fatura, mês curto e rateio de centavos.
+- **Validar.** Testar compras à vista e parceladas, com e sem juros, incluindo virada da fatura, mês curto e rateio de centavos.
 
-### 7. Notificações financeiras
+### 7. Instalação e validação do MVP
+
+- [ ] Configurar API com HTTPS, volume persistente do SQLite, backup e restauração. Gerar o APK para instalação privada.
+- [ ] Fazer o teste de ponta a ponta nos dois celulares. Cobrir convite, registro offline, sincronização, chat, parcelas e faturas.
+- **Validar.** Os dois conseguem usar o app no dia a dia. Restaurar um backup em ambiente separado e conferir os registros. Revisar os critérios do escopo inicial antes de considerar o MVP entregue.
+
+## Iterações da fase 2
+
+- [ ] Implementar renda recorrente, importação de holerite, categorias personalizadas, renegociação de parcelas, preferências de sincronização e resolução de conflitos.
+- [ ] Implementar desbloqueio local, seletor de aparência e tema escuro.
+
+### Notificações financeiras
 
 - [ ] Implementar pedido de permissão, seleção de apps e leitura local. Transformar a notificação detectada em rascunho para confirmar, editar ou ignorar.
 - [ ] Testar os formatos de notificação dos bancos e cartões que o casal usa.
 - **Validar.** Uma compra reconhecida só vira lançamento após confirmação. Desativar o recurso interrompe as sugestões. O texto original não entra na fila de sincronização.
 
-### 8. Painel, relatórios e gestão de dados
+### Painel, relatórios e gestão de dados
 
 - [ ] Exibir entradas, saídas, saldo, tendências, gastos por categoria, projeções e visão por cartão. Integrar filtros por pessoa e período, detalhamento de transações e tema escuro.
 - [ ] Entregar exportação CSV e JSON, modo com dados fictícios e fluxos de limpeza de dados e exclusão de conta conforme as specs.
 - **Validar.** Os cartões de resumo, gráficos e exportações batem com uma amostra conhecida de transações e parcelas. O painel continua consultável offline e os totais coincidem nos dois celulares após sincronizar.
-
-### 9. Instalação e validação do MVP
-
-- [ ] Configurar API com HTTPS, volume persistente do SQLite, backup e restauração. Gerar o APK para instalação privada.
-- [ ] Fazer o teste de ponta a ponta nos dois celulares. Cobrir convite, registro offline, notificações, conflitos, renda, parcelas, relatórios e exportação.
-- **Validar.** Os dois conseguem usar o app no dia a dia. Restaurar um backup em ambiente separado e conferir os registros. Revisar os critérios das três specs antes de considerar o MVP entregue.
 
 ## Registro entre sessões
 

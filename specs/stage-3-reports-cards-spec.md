@@ -1,5 +1,7 @@
 # MVP Specification: Reports, Dashboards & Credit Cards
 
+> **Escopo da entrega.** Gestão de cartões, cronograma de parcelas e faturas pertencem ao MVP. Relatórios, painel, visualizações e exportação ficam na fase 2. Consulte o [plano de desenvolvimento](../PLANO-DESENVOLVIMENTO.md).
+
 ## Objective
 Define reporting, visual dashboards and credit card management for the [first release](stage-1-mvp-spec.md).
 
